@@ -28,6 +28,43 @@ improvement in object-category recognition on the same images?
 - Degradations (TEST images only): gaussian_noise, gaussian_blur, occlusion;
   4 severities + clean, calibrated on validation so category accuracy drops
   roughly 10/25/40/60 % of its clean value.
+## Data decisions (FROZEN 2026-11-29, from labels only, before any model results)
+Evidence and options: notebooks/01_data_inspection.ipynb, section G. Numbers
+the code needs (margin, seeds, split files) go to configs/.
+- Data folders: data/IIT_Affordances_2017/, data/part-affordance-dataset/
+  (UMD tools), data/part-affordance-clutter/ (UMD clutter).
+- Crop: IIT-AFF box clipped to the image + 10 % of box size per side (clipped
+  again); UMD has no boxes -> same rule on the tight box around labelled pixels
+  (both use ground-truth localisation). Labels outside the crop are dropped.
+- Resize: keep aspect ratio, pad to square, resize to 224. Image pad = ImageNet
+  mean (0 after Normalize), mask pad = ignore; masks nearest-neighbour.
+  Differs from Gate 1's Resize + CenterCrop on purpose: CenterCrop would cut
+  off the ends of elongated objects (blades, handles).
+- Overlaps (IIT-AFF, no instance ids): every labelled pixel in the crop is
+  target; category label = the box's object. For overlapping crops the
+  affordance target can therefore include parts of neighbouring objects, while
+  the category label is the box's object only (stated in the report).
+- Drop from all splits (report counts): 11 IIT-AFF images without labels, 196
+  boxes without labelled pixels, 32 images with >25 % of labels outside boxes.
+- IIT-AFF split: test = official test.txt. Train/val from train_and_val.txt:
+  ImageNet photos (ILSVRC*, n########_*) keep the official val.txt; lab frames
+  (NN_*, imgNN_*) go to val by whole recording session (seeded, ~28 % of lab
+  frames, every object class present), saved once in configs/ and checked by a
+  test. Reason: neighbouring near-identical frames of one session are spread
+  over the official train/val/test. Report ImageNet photos and lab frames
+  separately (also covers ImageNet images the backbone may have seen).
+- UMD: only gt_type == "manual" frames (9,632 tools, 290 clutter; not "every
+  3rd frame" everywhere). label.mat only (label_rank unused). -1 (clutter) =
+  ignore. category_split side 1 = train (assumption); UMD val = 1 tool per
+  category from the train side where it has >= 2 tools. Novel split:
+  affordance only (no category read-out). Clutter: not used for now.
+- Labels: each dataset keeps its own set (IIT-AFF 9 affordances, UMD 7), no
+  merging. Label ids differ (IIT grasp = 5, UMD grasp = 1). Class weighting is
+  decided in the decoder module.
+- Small vs large part = per-affordance threshold (that affordance's median part
+  share of the crop on val). Part = pixels of one affordance in one crop.
+- Object-mask baseline = oracle silhouette: object extent = union of the crop's
+  labelled pixels; each affordance of the object is predicted over all of it.
 ## PC hyperparameters (beta = ffm, lambda = fbm, alpha = erm)
 - Candidate sets: (a) fixed set from Choksi 2021 Sec. 2.2: beta = 0.8,
   lambda = 0.1, alpha = 0.01; (b) PVGG16 tuned set from Appendix A.7 Table S2.
@@ -71,6 +108,7 @@ improvement in object-category recognition on the same images?
   the whole test set per class, then compute (no per-image averaging).
 - Secondary: weighted F1 (F-beta-w, beta = 1), for comparison with literature.
 - Category: top-1 accuracy.
+- Ignore pixels (padding, UMD -1) are excluded from the loss and all metrics.
 - Recovery ratio = [m(T) - m(0)] / [m(0, clean) - m(0, degraded)], reported
   only when the degradation loss exceeds a margin fixed on validation.
 - Break results down by part size (small vs large parts).
@@ -138,7 +176,7 @@ Optional if time: PEfficientNetB0; CORnet-S as an external recurrent reference.
   src/. Record the commit hash used in README.
 - Data in data/, weights in weights/, both git-ignored. Paths come from configs/.
 ## Repo layout
-configs/   experiment and path configs (yaml)
+configs/   experiment and path configs (json)
 src/       modules (load_predify, datasets, degrade, decoder, train_decoder,
            evaluate, baselines, analysis)
 notebooks/ visual checks
@@ -152,13 +190,8 @@ notes.md   my own notes (do not edit unless asked)
 - Every script has an `if __name__ == "__main__":` guard (DataLoader workers
   use spawn on both macOS and Windows).
 - Never choose hyperparameters, timesteps or thresholds on the test set. Use a
-  validation split held out from training. IIT-AFF ships val.txt (inside
-  train_and_val.txt), but its lab-camera frames leak: neighbouring frames of one
-  recording session are spread over train/val/test. Our val (decided in
-  notebooks/01_data_inspection.ipynb, section G, 2026-11-29): ImageNet photos keep
-  the official val.txt; lab frames go to val by whole session (seeded, saved in
-  configs/). Test = official test.txt; report ImageNet photos and lab frames
-  separately.
+  validation split held out from training (see "Data decisions" for IIT-AFF
+  and UMD).
 - Add a small, hand-checkable test for every metric.
 - When unsure about Predify internals, read the code in external/ and cite the
   file and line instead of guessing.
