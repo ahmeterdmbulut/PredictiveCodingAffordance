@@ -152,7 +152,13 @@ notes.md   my own notes (do not edit unless asked)
 - Every script has an `if __name__ == "__main__":` guard (DataLoader workers
   use spawn on both macOS and Windows).
 - Never choose hyperparameters, timesteps or thresholds on the test set. Use a
-  validation split held out from training (IIT-AFF has none).
+  validation split held out from training. IIT-AFF ships val.txt (inside
+  train_and_val.txt), but its lab-camera frames leak: neighbouring frames of one
+  recording session are spread over train/val/test. Our val (decided in
+  notebooks/01_data_inspection.ipynb, section G, 2026-11-29): ImageNet photos keep
+  the official val.txt; lab frames go to val by whole session (seeded, saved in
+  configs/). Test = official test.txt; report ImageNet photos and lab frames
+  separately.
 - Add a small, hand-checkable test for every metric.
 - When unsure about Predify internals, read the code in external/ and cite the
   file and line instead of guessing.
