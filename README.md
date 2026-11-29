@@ -232,7 +232,8 @@ python scripts/summarize_gate2.py --eval-run results/eval_iit_aff_val_clean_main
 - Results and measured numbers: `REPORT_decoder.md`.
 - Pictures of val predictions (decoder vs ground truth vs oracle, seeded crops):
   `python scripts/plot_decoder_predictions.py --train-run <train run> --objmask-run <oracle val run>`;
-  viewed in `notebooks/02_decoder_predictions.ipynb`.
+  viewed in `notebooks/02_decoder_predictions.ipynb` (IIT-AFF) and `notebooks/03_umd_decoder_predictions.ipynb`
+  (UMD category and novel; one seeded frame per val tool).
 - Val numbers by group (ImageNet vs lab; per affordance, single vs multi-affordance crops, per
   category), from counts.npz only: `python scripts/analyze_gate2_groups.py --eval-run <eval run>`.
 - UMD: the same four commands with `--dataset umd --split-kind category|novel` (oracle, training); the

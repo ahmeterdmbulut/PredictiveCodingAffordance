@@ -355,5 +355,8 @@ Added after the report (follow-ups):
   UMD marked "reported only"; IIT-AFF output checked identical), `scripts/bootstrap_units_gate2.py`
   (UMD tool units), `tests/test_gate2_rule.py` (2 tests without top-1), `scripts/evaluate_decoder.py`
   (UMD split kind in the folder name); UMD result folders listed in the UMD section.
+- UMD pictures: `scripts/plot_decoder_predictions.py` reads UMD runs (overview = one seeded frame per val tool;
+  IIT-AFF crop selection checked unchanged), `notebooks/03_umd_decoder_predictions.ipynb`,
+  `results/decoder_predictions_umd_category_20261129-232949/`, `results/decoder_predictions_umd_novel_20261129-232957/`.
 - Quick tests after the follow-ups: `tests/test_{metrics,analysis,gate2_rule,decoder,train_decoder,baselines}.py`
   50 passed (CPU). The full suite was last run before the follow-ups (143 passed, 10 skipped).

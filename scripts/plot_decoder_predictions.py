@@ -8,9 +8,10 @@ tests/test_features.py). Crops are picked with a fixed seed, independent of the 
 cherry-picking). Per-crop IoU in captions is for illustration only; reported metrics sum counts over
 the whole split.
 
-Figures (results/decoder_predictions_<timestamp>/):
-  overview_<group>.png  one row per crop: input | ground truth | decoder (strongest positive class
-                        per pixel) | oracle silhouette (every present affordance predicted over it)
+Figures (results/decoder_predictions[_umd_<split kind>]_<timestamp>/):
+  overview_<group>.png  IIT-AFF: one row per crop (n per group: imagenet, lab); UMD: overview_tools.png,
+                        one seeded frame per val tool. Panels: input | ground truth | decoder (strongest
+                        positive class per pixel) | oracle silhouette (every present affordance predicted over it)
   per_affordance_<name>.png  per affordance, crops that contain it: input | ground truth of that class |
                         decoder sigmoid (white = 1) | decoder errors | oracle errors
                         (errors: TP green, FP red, FN blue; not-valid dark grey)
@@ -156,9 +157,10 @@ def main() -> None:
     cfg = json.loads((train_dir / "config.json").read_text())
     om_cfg = json.loads((om_dir / "config.json").read_text())
     assert om_cfg["split"] == "val", "pictures are for val only"
+    dataset, umd = cfg["args"]["dataset"], cfg["args"]["dataset"] == "umd"
+    assert om_cfg["dataset"] == dataset and (not umd or om_cfg["split_kind"] == cfg["args"]["split_kind"]),         "oracle run is for another dataset / split kind"
     device = get_device(args.device)
-    ds = build_dataset(cfg["args"]["dataset"], "val",
-                       **({"split_kind": cfg["args"]["split_kind"]} if cfg["args"]["dataset"] == "umd" else {}))
+    ds = build_dataset(dataset, "val", **({"split_kind": cfg["args"]["split_kind"]} if umd else {}))
     om = np.load(om_dir / "counts.npz")
     assert list(om["ids"]) == ds.ids, "oracle run and dataset crops differ"
     gt_px, groups, names = om["gt_pixels"], np.array([g for g in om["groups"]]), ds.affordance_names
@@ -166,7 +168,8 @@ def main() -> None:
     feats = VGG16Features().to(device)
     std, dec, cat = load_heads(train_dir, cfg, args.decoder_seed, device)
     rng = np.random.default_rng(args.seed)
-    out = args.out_root / f"decoder_predictions_{datetime.now():%Y%m%d-%H%M%S}"
+    tag = f"_umd_{cfg['args']['split_kind']}" if umd else ""
+    out = args.out_root / f"decoder_predictions{tag}_{datetime.now():%Y%m%d-%H%M%S}"
     out.mkdir(parents=True)
     shown: dict[str, list] = {}
 
@@ -178,9 +181,16 @@ def main() -> None:
             "decoder_counts": {n: pr["dec_counts"][k].tolist() for k, n in enumerate(names)},
             "oracle_counts": {n: pr["oracle_counts"][k].tolist() for k, n in enumerate(names)}})
 
-    # Overview per group: seeded random crops of that group.
-    for g in sorted(set(groups.tolist())):
-        idx = sorted(rng.choice(np.flatnonzero(groups == g), args.n_per_group, replace=False).tolist())
+    # Overview. IIT-AFF: seeded random crops per group. UMD: one seeded frame per val tool.
+    if umd:
+        tools = np.array([i.split("/")[1] for i in ds.ids])
+        overviews = [("tools", [int(rng.choice(np.flatnonzero(tools == tl))) for tl in sorted(set(tools.tolist()))],
+                      "one seeded val frame per tool")]
+    else:
+        overviews = [(g, sorted(rng.choice(np.flatnonzero(groups == g), args.n_per_group, replace=False).tolist()),
+                      f"{args.n_per_group} seeded val crops")
+                     for g in sorted(set(groups.tolist()))]
+    for g, idx, what in overviews:
         rows = []
         for i in idx:
             s = ds[i]
@@ -194,7 +204,7 @@ def main() -> None:
             cap = f"{s['id']} | {cat_txt} | IoU decoder/oracle per present affordance: {ious}"
             rows.append(row([Image.fromarray(denormalize(s["image"])), target_panel(s, names),
                              decoder_panel(s, pr["logits"], names), silhouette_panel(s, pr["silhouette"])], cap))
-        title = (f"{g}: {len(idx)} seeded val crops (seed {args.seed}), decoder seed {args.decoder_seed}, t = 0 | "
+        title = (f"{g}: {what} (seed {args.seed}), decoder seed {args.decoder_seed}, t = 0 | "
                  "input | ground truth | decoder | oracle silhouette")
         stack([legend(names)] + rows, title).save(out / f"overview_{g}.png")
         print(f"wrote overview_{g}.png")

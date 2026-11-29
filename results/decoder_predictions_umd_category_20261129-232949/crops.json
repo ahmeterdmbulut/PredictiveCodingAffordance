@@ -1,0 +1,2124 @@
+{
+ "overview_tools": [
+  {
+   "row": 83,
+   "id": "umd/bowl_08/00000244",
+   "group": "umd",
+   "category": "bowl",
+   "category_pred": "bowl",
+   "decoder_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     16009,
+     340,
+     1733
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     4,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     111,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     17742,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 154,
+   "id": "umd/cup_02/00000169",
+   "group": "umd",
+   "category": "cup",
+   "category_pred": "mug",
+   "decoder_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     10586,
+     371,
+     97
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     7734,
+     347,
+     246
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     10683,
+     7980,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     7980,
+     10683,
+     0
+    ]
+   }
+  },
+  {
+   "row": 237,
+   "id": "umd/hammer_04/00000157",
+   "group": "umd",
+   "category": "hammer",
+   "category_pred": "hammer",
+   "decoder_counts": {
+    "grasp": [
+     2362,
+     308,
+     488
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     342,
+     160,
+     580
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2850,
+     922,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     922,
+     2850,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 305,
+   "id": "umd/knife_03/00000055",
+   "group": "umd",
+   "category": "knife",
+   "category_pred": "knife",
+   "decoder_counts": {
+    "grasp": [
+     1633,
+     136,
+     349
+    ],
+    "cut": [
+     3295,
+     127,
+     1288
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     12,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     1982,
+     4583,
+     0
+    ],
+    "cut": [
+     4583,
+     1982,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 392,
+   "id": "umd/ladle_01/00000109",
+   "group": "umd",
+   "category": "ladle",
+   "category_pred": "knife",
+   "decoder_counts": {
+    "grasp": [
+     3190,
+     753,
+     1587
+    ],
+    "cut": [
+     0,
+     18,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     75,
+     0
+    ],
+    "pound": [
+     0,
+     300,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     4777,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 477,
+   "id": "umd/mallet_02/00000010",
+   "group": "umd",
+   "category": "mallet",
+   "category_pred": "turner",
+   "decoder_counts": {
+    "grasp": [
+     1615,
+     1020,
+     358
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1360,
+     82,
+     3083
+    ],
+    "support": [
+     0,
+     1202,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     27,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     1973,
+     4443,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     4443,
+     1973,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 568,
+   "id": "umd/mug_03/00000022",
+   "group": "umd",
+   "category": "mug",
+   "category_pred": "mug",
+   "decoder_counts": {
+    "grasp": [
+     2570,
+     1934,
+     233
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     328,
+     0
+    ],
+    "contain": [
+     6657,
+     2206,
+     921
+    ],
+    "pound": [
+     0,
+     101,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     5250,
+     112,
+     5722
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2803,
+     18550,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     7578,
+     13775,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     10972,
+     10381,
+     0
+    ]
+   }
+  },
+  {
+   "row": 656,
+   "id": "umd/saw_01/00000004",
+   "group": "umd",
+   "category": "saw",
+   "category_pred": "saw",
+   "decoder_counts": {
+    "grasp": [
+     427,
+     1260,
+     40
+    ],
+    "cut": [
+     2079,
+     99,
+     858
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     467,
+     2937,
+     0
+    ],
+    "cut": [
+     2937,
+     467,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 762,
+   "id": "umd/scissors_01/00000043",
+   "group": "umd",
+   "category": "scissors",
+   "category_pred": "scissors",
+   "decoder_counts": {
+    "grasp": [
+     4353,
+     666,
+     872
+    ],
+    "cut": [
+     598,
+     41,
+     867
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     5225,
+     1465,
+     0
+    ],
+    "cut": [
+     1465,
+     5225,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 907,
+   "id": "umd/spoon_08/00000211",
+   "group": "umd",
+   "category": "spoon",
+   "category_pred": "turner",
+   "decoder_counts": {
+    "grasp": [
+     2205,
+     875,
+     196
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     929,
+     108,
+     732
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2401,
+     1661,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     1661,
+     2401,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 974,
+   "id": "umd/trowel_02/00000151",
+   "group": "umd",
+   "category": "trowel",
+   "category_pred": "shears",
+   "decoder_counts": {
+    "grasp": [
+     899,
+     371,
+     1947
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     3309
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     1051,
+     0
+    ],
+    "support": [
+     0,
+     955,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2846,
+     3309,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     3309,
+     2846,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1091,
+   "id": "umd/turner_04/00000268",
+   "group": "umd",
+   "category": "turner",
+   "category_pred": "turner",
+   "decoder_counts": {
+    "grasp": [
+     377,
+     261,
+     7
+    ],
+    "cut": [
+     0,
+     2,
+     0
+    ],
+    "scoop": [
+     0,
+     464,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     774,
+     47,
+     964
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     384,
+     1738,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1738,
+     384,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_grasp": [
+  {
+   "row": 657,
+   "id": "umd/saw_01/00000007",
+   "group": "umd",
+   "category": "saw",
+   "category_pred": "saw",
+   "decoder_counts": {
+    "grasp": [
+     471,
+     1228,
+     88
+    ],
+    "cut": [
+     2320,
+     143,
+     870
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     1,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     559,
+     3190,
+     0
+    ],
+    "cut": [
+     3190,
+     559,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 749,
+   "id": "umd/scissors_01/00000007",
+   "group": "umd",
+   "category": "scissors",
+   "category_pred": "scissors",
+   "decoder_counts": {
+    "grasp": [
+     6819,
+     1162,
+     3579
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     668,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     66,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     45,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     10398,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_cut": [
+  {
+   "row": 743,
+   "id": "umd/saw_01/00000265",
+   "group": "umd",
+   "category": "saw",
+   "category_pred": "saw",
+   "decoder_counts": {
+    "grasp": [
+     424,
+     1570,
+     14
+    ],
+    "cut": [
+     2524,
+     114,
+     822
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     8,
+     0
+    ],
+    "support": [
+     0,
+     9,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     438,
+     3346,
+     0
+    ],
+    "cut": [
+     3346,
+     438,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 767,
+   "id": "umd/scissors_01/00000058",
+   "group": "umd",
+   "category": "scissors",
+   "category_pred": "scissors",
+   "decoder_counts": {
+    "grasp": [
+     5550,
+     2076,
+     1348
+    ],
+    "cut": [
+     899,
+     40,
+     1441
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     207,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     30,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     228,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     6898,
+     2340,
+     0
+    ],
+    "cut": [
+     2340,
+     6898,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_scoop": [
+  {
+   "row": 928,
+   "id": "umd/trowel_02/00000013",
+   "group": "umd",
+   "category": "trowel",
+   "category_pred": "shears",
+   "decoder_counts": {
+    "grasp": [
+     380,
+     147,
+     1055
+    ],
+    "cut": [
+     0,
+     35,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     2987
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     901,
+     0
+    ],
+    "support": [
+     0,
+     424,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     1435,
+     2987,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     2987,
+     1435,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 990,
+   "id": "umd/trowel_02/00000199",
+   "group": "umd",
+   "category": "trowel",
+   "category_pred": "turner",
+   "decoder_counts": {
+    "grasp": [
+     1200,
+     642,
+     3353
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     5143
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     870,
+     0
+    ],
+    "support": [
+     0,
+     1111,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     4553,
+     5143,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     5143,
+     4553,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_contain": [
+  {
+   "row": 450,
+   "id": "umd/ladle_01/00000283",
+   "group": "umd",
+   "category": "ladle",
+   "category_pred": "hammer",
+   "decoder_counts": {
+    "grasp": [
+     1711,
+     204,
+     854
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     430,
+     0
+    ],
+    "contain": [
+     2242,
+     22,
+     1148
+    ],
+    "pound": [
+     0,
+     11,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2565,
+     3390,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     3390,
+     2565,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 588,
+   "id": "umd/mug_03/00000082",
+   "group": "umd",
+   "category": "mug",
+   "category_pred": "mug",
+   "decoder_counts": {
+    "grasp": [
+     0,
+     691,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     7336,
+     1232,
+     710
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     6633,
+     102,
+     3366
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     8046,
+     9999,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     9999,
+     8046,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_pound": [
+  {
+   "row": 259,
+   "id": "umd/hammer_04/00000223",
+   "group": "umd",
+   "category": "hammer",
+   "category_pred": "hammer",
+   "decoder_counts": {
+    "grasp": [
+     3651,
+     534,
+     317
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1087,
+     25,
+     709
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     3968,
+     1796,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1796,
+     3968,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 534,
+   "id": "umd/mallet_02/00000181",
+   "group": "umd",
+   "category": "mallet",
+   "category_pred": "tenderizer",
+   "decoder_counts": {
+    "grasp": [
+     2032,
+     286,
+     83
+    ],
+    "cut": [
+     0,
+     10,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1601,
+     33,
+     2020
+    ],
+    "support": [
+     0,
+     245,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2115,
+     3621,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     3621,
+     2115,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_support": [
+  {
+   "row": 1004,
+   "id": "umd/turner_04/00000010",
+   "group": "umd",
+   "category": "turner",
+   "category_pred": "spoon",
+   "decoder_counts": {
+    "grasp": [
+     400,
+     145,
+     126
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     430,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     143,
+     0,
+     1493
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     526,
+     1636,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1636,
+     526,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1076,
+   "id": "umd/turner_04/00000223",
+   "group": "umd",
+   "category": "turner",
+   "category_pred": "turner",
+   "decoder_counts": {
+    "grasp": [
+     659,
+     226,
+     55
+    ],
+    "cut": [
+     0,
+     140,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     11,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1828,
+     172,
+     1325
+    ],
+    "wrap-grasp": [
+     0,
+     1787,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     714,
+     3153,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     3153,
+     714,
+     0
+    ],
+    "wrap-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_wrap-grasp": [
+  {
+   "row": 129,
+   "id": "umd/cup_02/00000094",
+   "group": "umd",
+   "category": "cup",
+   "category_pred": "mug",
+   "decoder_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     10533,
+     669,
+     100
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     8269,
+     370,
+     832
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     10633,
+     9101,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     9101,
+     10633,
+     0
+    ]
+   }
+  },
+  {
+   "row": 626,
+   "id": "umd/mug_03/00000196",
+   "group": "umd",
+   "category": "mug",
+   "category_pred": "mug",
+   "decoder_counts": {
+    "grasp": [
+     793,
+     228,
+     1366
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     7957,
+     1694,
+     99
+    ],
+    "pound": [
+     0,
+     40,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     6637,
+     913,
+     2053
+    ]
+   },
+   "oracle_counts": {
+    "grasp": [
+     2159,
+     16746,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "scoop": [
+     0,
+     0,
+     0
+    ],
+    "contain": [
+     8056,
+     10849,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "wrap-grasp": [
+     8690,
+     10215,
+     0
+    ]
+   }
+  }
+ ]
+}

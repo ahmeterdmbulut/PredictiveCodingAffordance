@@ -1,0 +1,38 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_umd_novel_20261129-222447",
+    "objmask_run": "results/objmask_umd_novel_val_20261129-220107",
+    "decoder_seed": 0,
+    "n_per_group": 6,
+    "n_per_affordance": 2,
+    "seed": 0,
+    "device": "cuda",
+    "out_root": "results"
+  },
+  "t": 0,
+  "features": "plain VGG16 (== PVGG16 t = 0)",
+  "split": "val",
+  "colors": {
+    "TP": [
+      0,
+      200,
+      0
+    ],
+    "FP": [
+      230,
+      0,
+      0
+    ],
+    "FN": [
+      0,
+      90,
+      255
+    ],
+    "invalid": [
+      40,
+      40,
+      40
+    ]
+  },
+  "git_commit": "4eb543264decdee11b25cd6d8ab0160733340557"
+}
