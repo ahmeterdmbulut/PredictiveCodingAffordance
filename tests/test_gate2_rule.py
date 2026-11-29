@@ -73,3 +73,18 @@ def test_gate2_inputs_hand_case() -> None:
 def test_image_key() -> None:
     assert image_key("iit/14_00000179/box2") == "iit/14_00000179"
     assert image_key("umd/knife_01/00000003") == "umd/knife_01/00000003"
+
+
+def test_without_category_readout() -> None:
+    """UMD novel: no top-1. (b) and (c) use mIoU only; top-1 details are 'n/a'."""
+    r = check_pass_rule(_with(top1_t0=None, top1_tT=None))
+    assert r["pass"] and r["rules"]["b"]["detail"]["std_top1_t0"] == "n/a"
+    assert r["rules"]["c"]["detail"]["top1_mean_change"] == "n/a"
+    assert not check_pass_rule(_with(top1_t0=None, top1_tT=None, miou_t0=[0.53, 0.55, 0.57]))["rules"]["b"]["pass"]
+
+
+def test_gate2_inputs_without_category() -> None:
+    counts = np.zeros((2, 2, 2, 1, 3)); counts[:, :, 0, 0] = [3, 1, 0]
+    oracle = np.zeros((2, 1, 3)); oracle[0, 0] = [3, 3, 0]
+    inp = gate2_inputs(counts, None, np.array([0, 0]), oracle, np.array(["umd/a/1", "umd/a/2"]), T=1, n_boot=50)
+    assert inp["top1_t0"] is None and inp["miou_t0"] == pytest.approx([0.75, 0.75])

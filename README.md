@@ -235,6 +235,9 @@ python scripts/summarize_gate2.py --eval-run results/eval_iit_aff_val_clean_main
   viewed in `notebooks/02_decoder_predictions.ipynb`.
 - Val numbers by group (ImageNet vs lab; per affordance, single vs multi-affordance crops, per
   category), from counts.npz only: `python scripts/analyze_gate2_groups.py --eval-run <eval run>`.
+- UMD: the same four commands with `--dataset umd --split-kind category|novel` (oracle, training); the
+  evaluation and summary read the dataset from the training run. UMD numbers are reported only
+  (Plan B1 is decided on IIT-AFF); the novel split has no category read-out (top-1 parts n/a).
 - Gate 2 (a) difference under the bootstrap units approved after Gate 2 (CLAUDE.md "Metrics"),
   diagnostic only: `python scripts/bootstrap_units_gate2.py --eval-run <eval run> --gate2-summary <gate2 summary>`.
 - `evaluate_decoder.py` prints a progress line every `--log-every` batches (s/image, GPU memory);

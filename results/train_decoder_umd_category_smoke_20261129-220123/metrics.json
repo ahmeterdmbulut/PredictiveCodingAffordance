@@ -1,0 +1,72 @@
+{
+  "seeds": {
+    "0": {
+      "best_decoder_epoch": 2,
+      "best_category_epoch": 2,
+      "val_t0": {
+        "miou": 0.5988965673333122,
+        "mean_f1": 0.6304010750179199,
+        "n_classes_used": 3,
+        "iou": {
+          "grasp": null,
+          "cut": null,
+          "scoop": null,
+          "contain": 0.9522132409396094,
+          "pound": 0.0,
+          "support": null,
+          "wrap-grasp": 0.8444764610603271
+        },
+        "f1": {
+          "grasp": null,
+          "cut": null,
+          "scoop": null,
+          "contain": 0.9755217524099004,
+          "pound": 0.0,
+          "support": null,
+          "wrap-grasp": 0.9156814726438592
+        },
+        "counts": {
+          "grasp": [
+            0,
+            0,
+            0
+          ],
+          "cut": [
+            0,
+            0,
+            0
+          ],
+          "scoop": [
+            0,
+            0,
+            0
+          ],
+          "contain": [
+            2448165,
+            69940,
+            52921
+          ],
+          "pound": [
+            0,
+            166,
+            0
+          ],
+          "support": [
+            0,
+            0,
+            0
+          ],
+          "wrap-grasp": [
+            481219,
+            27483,
+            61141
+          ]
+        }
+      },
+      "val_top1_t0": 1.0,
+      "stopped": "max_epochs 2 reached",
+      "first_epoch_loss_start": 1.5853450298309326,
+      "first_epoch_loss_end": 0.893685519695282
+    }
+  }
+}

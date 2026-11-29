@@ -231,6 +231,70 @@ with the evaluation (normally much shorter).
    2.03 s/image needs to be re-measured alone on the GPU (with a progress line) before the
    degradation runs. **Done:** 0.338 s/image alone at batch 16 (step 7).
 
+## UMD val, category and novel splits (2026-11-29; reported only, Plan B1 is decided on IIT-AFF)
+Same scripts and `configs/decoder.json`, unchanged; standardizer fitted on each run's own train split.
+Plan defaults D1-D4 approved (both bootstrap units reported; novel without top-1; small val accepted;
+nothing on test, no lr grid).
+
+**Runs**
+- Oracle: `results/objmask_umd_category_val_20261129-220033`, `results/objmask_umd_novel_val_20261129-220107`.
+- Training: `results/train_decoder_umd_category_20261129-220301` (17 categories),
+  `results/train_decoder_umd_novel_20261129-222447` (no category read-out); smoke run
+  `results/train_decoder_umd_category_smoke_20261129-220123`.
+- Evaluation (PVGG16, t = 0..10, F-beta at t = 0 and 10): category = `results/eval_umd_val_clean_main_20261129-224916`,
+  novel = `results/eval_umd_val_clean_main_20261129-225707` (folder names lack the split kind; fixed in
+  `scripts/evaluate_decoder.py` for later runs, these two keep their names).
+- Gate 2 numbers: `results/gate2_summary_20261129-230230` (category), `results/gate2_summary_20261129-230233` (novel);
+  tool-level bootstrap: `results/gate2_bootstrap_units_20261129-230248` (category), `..._20261129-230254` (novel).
+
+**Validation split caveats (D3)**
+- UMD val is 1 tool per category taken from the train side: 12 tools (category), 8 tools (novel).
+- Category split: **5 of 17 categories are missing from val** (pot, scoop, shears, shovel, tenderizer: only one
+  tool on the train side), so the category head's checkpoint is chosen on 12 categories. After giving a tool
+  to val, hammer, mallet and saw have a single training tool.
+- Novel val contains the **same 8 categories as novel train** (val tools held out from the train side); the
+  9 unseen categories exist only in the novel test split.
+
+**Training** (no NaN; loss falls within the first epoch, ~1.2 -> ~0.27 (category) / ~1.05 -> ~0.22 (novel),
+and keeps falling). 6-8 min per seed, 11.2-11.7 ms/image, 1.70 GB allocated.
+Val mIoU peaks early (best decoder epoch 2 / 2 / 4 for category, **1 / 1 / 1 for novel**) and then drops a
+little while train loss keeps falling: with few physical tools the decoder seems to fit the training tools
+fast. Reported only; protocol unchanged.
+
+**Evaluation**: t = 0 consistency PASS, counts identical (max diff 0). 0.39-0.40 s/image with F-beta at 2
+timesteps (vs 0.338 without), 3.75 GB allocated / 5.35 GB reserved.
+
+| (val, clean, t = 0, seed mean) | UMD category | UMD novel |
+|---|---|---|
+| decoder mIoU | 46.57 | 54.58 |
+| decoder restricted to silhouette | 48.70 | 57.47 |
+| object-mask oracle | 56.54 | 53.70 |
+| decoder - oracle, frame bootstrap (Gate 2 rule unit) | **-9.91 [-11.59, -8.19]** | **+0.90 [-1.08, +2.85]** |
+| decoder - oracle, tool bootstrap (approved unit) | -9.91 [-32.36, +3.73], 12 tools | +0.90 [-28.80, +11.09], 8 tools |
+| (a) holds | no | no |
+| seed std mIoU / top-1 (pp) | 0.14 / 0.88 | **1.31** / n/a |
+| (b) holds | yes | no |
+| (c) clean change mIoU / top-1 (pp) | -0.07 / -0.00 | -0.01 / n/a |
+| category top-1 | 57.8 % (17-way) | n/a |
+| weighted F-beta t = 0 (seeds) | 0.619, 0.632, 0.600 | 0.688, 0.718, 0.707 |
+
+With 12 / 8 tools the tool-level CIs are too wide to say anything; the frame-level CIs are too narrow
+(frames of one tool are near-copies). Clean drift is the same as on IIT-AFF (pc1..pc5 at t = 10 ~ 0.04,
+0.08, 0.12, 0.16, 0.14) and PC changes clean mIoU by < 0.2 pp.
+
+**Per tool** (decoder / oracle IoU per present affordance, seed mean; descriptive):
+- Category val: the deficit comes from a few tools: trowel_02 scoop 0.01 / 0.64, mallet_02 pound 0.17 / 0.70,
+  turner_04 support 0.33 / 0.80, ladle_01 grasp 0.53 / 0.70, contain 0.40 / 0.51. The decoder is ahead on
+  e.g. knife_03, hammer_04, cup_02, mug_03. Category top-1 per tool is 0.00-0.06 for cup_02, mallet_02,
+  trowel_02, ladle_01 (look-alike categories: cup / mug, mallet / hammer, ...; confusions not tabulated).
+- Novel val: mallet_02 pound 0.26 / 0.70, spoon_01 scoop 0.37 / 0.61, turner_01 support 0.42 / 0.64 behind;
+  hammer_03 pound 0.77 / 0.37, mug_07, knife_07, turner_01 grasp ahead.
+
+**Novel val, decoder - oracle (separate line, as asked):** +0.90 pp, frame CI [-1.08, +2.85], tool CI
+[-28.80, +11.09] (8 tools): **no clear difference** on unseen tools of seen categories. This is a partial test
+of the lab "familiar objects" hypothesis (instance familiarity), with the dataset difference as a confound
+(UMD: one tool on a table, no clutter, so the oracle is strong). Unseen categories: novel test split (later).
+
 ## Decisions I took on my own (simplest option / plan default)
 - Smoke training used 400 train / 160 val crops and 2 epochs instead of 200 / 1 (1 epoch cannot
   show a decreasing per-epoch curve; still small).
@@ -287,5 +351,9 @@ Added after the report (follow-ups):
   CLAUDE.md "Metrics": bootstrap units (approved).
 - `src/evaluate.py` / `scripts/evaluate_decoder.py`: progress line, `--no-fbw`, `--log-every`;
   speed runs `results/eval_iit_aff_val_clean_main_speed_bs{16,12}_*`.
+- UMD: `src/gate2.py` (top-1 optional), `scripts/summarize_gate2.py` (names / label from the training run,
+  UMD marked "reported only"; IIT-AFF output checked identical), `scripts/bootstrap_units_gate2.py`
+  (UMD tool units), `tests/test_gate2_rule.py` (2 tests without top-1), `scripts/evaluate_decoder.py`
+  (UMD split kind in the folder name); UMD result folders listed in the UMD section.
 - Quick tests after the follow-ups: `tests/test_{metrics,analysis,gate2_rule,decoder,train_decoder,baselines}.py`
   50 passed (CPU). The full suite was last run before the follow-ups (143 passed, 10 skipped).

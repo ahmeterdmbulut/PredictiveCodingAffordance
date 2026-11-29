@@ -1,0 +1,27 @@
+{
+  "standardizer_s": 32.19966070004739,
+  "seeds": {
+    "0": {
+      "seconds": 393.26367750007194,
+      "epochs": 7,
+      "train_s_per_image": 0.011691177926462706,
+      "val_s_per_image": 0.00982931750645111
+    },
+    "1": {
+      "seconds": 386.67862580006476,
+      "epochs": 7,
+      "train_s_per_image": 0.011697417354885659,
+      "val_s_per_image": 0.008971036272728211
+    },
+    "2": {
+      "seconds": 486.17089389998,
+      "epochs": 9,
+      "train_s_per_image": 0.011567041662331884,
+      "val_s_per_image": 0.008385251919195676
+    }
+  },
+  "gpu_memory": {
+    "max_allocated_gb": 1.70194688,
+    "max_reserved_gb": 2.564816896
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "dataset": "umd",
+  "split": "val",
+  "split_kind": "novel",
+  "num_workers": 4,
+  "out_root": "results",
+  "definition": "silhouette = valid & any affordance; every affordance present in the crop is predicted over the whole silhouette (TP = part, FP = silhouette - part, FN = 0)"
+}

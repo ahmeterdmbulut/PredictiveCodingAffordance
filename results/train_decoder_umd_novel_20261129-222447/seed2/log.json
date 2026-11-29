@@ -1,0 +1,85 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3498394899505725,
+      "train_bce": 0.056290868471105926,
+      "train_dice": 0.2935486211597299,
+      "train_cat_loss": null,
+      "val_loss": 0.8218220707141992,
+      "val_miou": 0.5461029948120194,
+      "val_top1": null,
+      "train_s": 85.647544400068,
+      "val_s": 24.994766999967396,
+      "train_n": 6245
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1868435173272323,
+      "train_bce": 0.03037110989371999,
+      "train_dice": 0.15647240726350306,
+      "train_cat_loss": null,
+      "val_loss": 0.6464072905952937,
+      "val_miou": 0.49972097278019617,
+      "val_top1": null,
+      "train_s": 65.46606869995594,
+      "val_s": 4.425967700080946,
+      "train_n": 6245
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1540078541533865,
+      "train_bce": 0.02974331041214894,
+      "train_dice": 0.12426454370455135,
+      "train_cat_loss": null,
+      "val_loss": 0.6641338955272328,
+      "val_miou": 0.5042793045534631,
+      "val_top1": null,
+      "train_s": 66.94752229994629,
+      "val_s": 4.474681199993938,
+      "train_n": 6245
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1403094509394289,
+      "train_bce": 0.028418669928673555,
+      "train_dice": 0.11189078133615901,
+      "train_cat_loss": null,
+      "val_loss": 0.6117134711630745,
+      "val_miou": 0.498566244457479,
+      "val_top1": null,
+      "train_s": 67.32242209999822,
+      "val_s": 4.451242899987847,
+      "train_n": 6245
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.13143209958071705,
+      "train_bce": 0.027596185075117647,
+      "train_dice": 0.10383591448024715,
+      "train_cat_loss": null,
+      "val_loss": 0.6374068214216837,
+      "val_miou": 0.5038205446356387,
+      "val_top1": null,
+      "train_s": 67.30500819999725,
+      "val_s": 4.478758200071752,
+      "train_n": 6245
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.12613410317391943,
+      "train_bce": 0.026689912133616767,
+      "train_dice": 0.09944419107788367,
+      "train_cat_loss": null,
+      "val_loss": 0.6483922677920213,
+      "val_miou": 0.5242454536836604,
+      "val_top1": null,
+      "train_s": 67.33332440000959,
+      "val_s": 4.446759100072086,
+      "train_n": 6245
+    }
+  ],
+  "stopped": "patience 5 reached at epoch 6",
+  "first_epoch_loss_start": 1.027985698137528,
+  "first_epoch_loss_end": 0.2138916668601525
+}

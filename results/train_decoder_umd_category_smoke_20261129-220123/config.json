@@ -1,0 +1,105 @@
+{
+  "args": {
+    "dataset": "umd",
+    "split_kind": "category",
+    "device": "cuda",
+    "seeds": [
+      0
+    ],
+    "n_train": 400,
+    "n_val": 160,
+    "max_epochs": 2,
+    "batch_size": null,
+    "num_workers": null,
+    "tag": "smoke",
+    "out_root": "results"
+  },
+  "decoder_config": {
+    "note": "Decoder + category read-out, fixed 2026-11-29 before any decoder result (CLAUDE.md 'Decoder decisions'). Do not tune on test.",
+    "hidden_dim": 64,
+    "threshold_logit": 0.0,
+    "loss": {
+      "bce_weight": 1.0,
+      "dice_weight": 1.0,
+      "dice_smooth": 1.0
+    },
+    "standardizer": {
+      "n_crops": 1024,
+      "seed": 0,
+      "std_min": 0.001
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "batch_size": 16,
+    "max_epochs": 2,
+    "patience": 5,
+    "flip_p": 0.5,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "num_workers": 4,
+    "eval": {
+      "T": 10,
+      "readout_chunk": 4,
+      "drift_stride": 10,
+      "n_boot": 10000,
+      "boot_seed": 0
+    }
+  },
+  "decoder_config_file": "configs/decoder.json",
+  "seeds": [
+    0
+  ],
+  "device": "cuda",
+  "n_train": 400,
+  "n_val": 160,
+  "num_affordances": 7,
+  "num_categories": 17,
+  "affordance_names": [
+    "grasp",
+    "cut",
+    "scoop",
+    "contain",
+    "pound",
+    "support",
+    "wrap-grasp"
+  ],
+  "category_names": [
+    "bowl",
+    "cup",
+    "hammer",
+    "knife",
+    "ladle",
+    "mallet",
+    "mug",
+    "pot",
+    "saw",
+    "scissors",
+    "scoop",
+    "shears",
+    "shovel",
+    "spoon",
+    "tenderizer",
+    "trowel",
+    "turner"
+  ],
+  "params": {
+    "decoder": 94727,
+    "category": 25041
+  },
+  "features": "plain torchvision VGG16 IMAGENET1K_V1 features[3, 8, 15, 22, 29] (== PVGG16 t = 0 reps)",
+  "upstream_commits": {
+    "predify": "7538a683a383c85dd5909e7aea2b868e931f39ff",
+    "predify2021": "e9684141087cf4c5fb7ce7af437edfe4f6970bc5"
+  },
+  "repo_commit": "da5c7c446ab0039b49005a22f6ebbaa1b74298fd",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "cudnn_benchmark": false
+}

@@ -1,0 +1,114 @@
+{
+  "eval_run": "results/eval_umd_val_clean_main_20261129-225707",
+  "objmask_run": "results/objmask_umd_novel_val_20261129-220107",
+  "train_run": "results/train_decoder_umd_novel_20261129-222447",
+  "dataset": "UMD novel split",
+  "decides_plan_b1": false,
+  "inputs": {
+    "T": 10,
+    "miou_t0": [
+      0.5326141130001568,
+      0.5587506985474534,
+      0.5461029948120194
+    ],
+    "miou_tT": [
+      0.5334638874829115,
+      0.5576675070718149,
+      0.5460580417735866
+    ],
+    "top1_t0": null,
+    "top1_tT": null,
+    "oracle_miou": 0.5369717686164657,
+    "bootstrap": {
+      "diff": 0.009038982309031773,
+      "ci95": [
+        -0.01084526504774833,
+        0.028492389872421545
+      ],
+      "n_boot": 10000,
+      "seed": 0,
+      "n_groups": 726,
+      "unit": "image (stem)",
+      "decoder_counts": "mean over seeds per crop"
+    }
+  },
+  "rule": {
+    "rules": {
+      "a": {
+        "pass": false,
+        "detail": {
+          "mean_miou_t0": 54.58,
+          "oracle_miou": 53.7,
+          "diff": 0.9,
+          "ci95_low": -1.08,
+          "ci95_high": 2.85
+        },
+        "text": "mean mIoU(0) > oracle mIoU and grouped bootstrap CI lower bound of (decoder - oracle) > 0"
+      },
+      "b": {
+        "pass": false,
+        "detail": {
+          "std_miou_t0": 1.307,
+          "std_top1_t0": "n/a",
+          "max": 1.0
+        },
+        "text": "std over seeds (ddof 1) of mIoU(0) and top-1(0) <= 1.0 pp"
+      },
+      "c": {
+        "pass": true,
+        "detail": {
+          "miou_mean_change": -0.01,
+          "miou_seed_changes": [
+            0.08,
+            -0.11,
+            -0.0
+          ],
+          "top1_mean_change": "n/a",
+          "T": 10
+        },
+        "text": "clean |mIoU(T) - mIoU(0)| <= 2.0 pp (mean), <= 3.0 pp (each seed); |top-1 change| <= 2.0 pp",
+        "decides": false
+      }
+    },
+    "pass": false,
+    "decision_rules": [
+      "a",
+      "b"
+    ],
+    "c_failed_needs_report": false
+  },
+  "diagnostics": {
+    "miou_silhouette_t0": [
+      0.5604821207348069,
+      0.5878451600269826,
+      0.5757012353318152
+    ],
+    "t0_consistency": {
+      "0": {
+        "counts_equal": true,
+        "max_abs_count_diff": 0,
+        "total_abs_count_diff": 0,
+        "total_count": 8056887,
+        "rel_diff": 0.0,
+        "miou_abs_diff": 0.0
+      },
+      "1": {
+        "counts_equal": true,
+        "max_abs_count_diff": 0,
+        "total_abs_count_diff": 0,
+        "total_count": 8157815,
+        "rel_diff": 0.0,
+        "miou_abs_diff": 0.0
+      },
+      "2": {
+        "counts_equal": true,
+        "max_abs_count_diff": 0,
+        "total_abs_count_diff": 0,
+        "total_count": 8136984,
+        "rel_diff": 0.0,
+        "miou_abs_diff": 0.0
+      },
+      "pass": true
+    }
+  }
+}

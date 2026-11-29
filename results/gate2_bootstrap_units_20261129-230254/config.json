@@ -1,0 +1,11 @@
+{
+  "eval_run": "results/eval_umd_val_clean_main_20261129-225707",
+  "gate2_summary": "results/gate2_summary_20261129-230233",
+  "n_boot": 10000,
+  "seed": 0,
+  "t": 0,
+  "split": "val",
+  "condition": "clean",
+  "statistic": "mIoU(decoder, seed-mean counts per crop) - mIoU(object-mask oracle), percentile CI",
+  "note": "diagnostic only; Gate 2 rule (image units) unchanged"
+}

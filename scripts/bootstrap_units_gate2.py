@@ -3,14 +3,13 @@
   python scripts/bootstrap_units_gate2.py --eval-run results/eval_iit_aff_val_clean_main_<stamp> \
       --gate2-summary results/gate2_summary_<stamp>
 
-Same inputs as Gate 2 (a): IIT-AFF val, clean, t = 0, decoder counts = mean over seeds per crop,
+Same inputs as Gate 2 (a): val (IIT-AFF or UMD), clean, t = 0, decoder counts = mean over seeds per crop,
 oracle = object-mask counts, mIoU from counts summed over the resampled crops, 10,000 resamples, seed 0.
 Rows:
-  gate2_rule            unit = image (stem); must reproduce the CI in gate2.json
-  proposed              unit = lab session / ImageNet image (src.analysis.bootstrap_unit)
-  proposed_stratified   same units, resampled within imagenet and lab separately (group sizes fixed)
-  imagenet_only         ImageNet crops only, unit = image
-  lab_only              lab crops only, unit = session
+  gate2_rule            unit = image (IIT stem / UMD frame); must reproduce the CI in gate2.json
+  proposed              unit = src.analysis.bootstrap_unit (lab session / ImageNet image / UMD tool)
+  proposed_stratified   same units, resampled within each group (IIT: imagenet, lab); only if > 1 group
+  <group>_only          crops of one group only, proposed units; only if > 1 group
 Writes results/gate2_bootstrap_units_<timestamp>/{config.json, bootstrap.json, summary.md}.
 """
 from __future__ import annotations
@@ -58,12 +57,15 @@ def main() -> None:
                 "diff_pp": 100 * diff, "ci95_pp": [100 * lo, 100 * hi], "width_pp": 100 * (hi - lo)}
 
     every = np.ones(len(ids), bool)
-    rows = {"gate2_rule": {"unit": "image", **ci(every, img_units)},
-            "proposed": {"unit": "lab session / ImageNet image", **ci(every, prop_units)},
-            "proposed_stratified": {"unit": "lab session / ImageNet image, within group",
-                                    **ci(every, prop_units, grp)},
-            "imagenet_only": {"unit": "image", **ci(grp == "imagenet", prop_units)},
-            "lab_only": {"unit": "session", **ci(grp == "lab", prop_units)}}
+    names = {"imagenet": "image", "lab": "session", "umd": "tool"}
+    present = sorted(set(grp.tolist()))
+    prop_name = " / ".join(names[g] for g in present)
+    rows = {"gate2_rule": {"unit": "image" if present != ["umd"] else "frame", **ci(every, img_units)},
+            "proposed": {"unit": prop_name, **ci(every, prop_units)}}
+    if len(present) > 1:
+        rows["proposed_stratified"] = {"unit": f"{prop_name}, within group", **ci(every, prop_units, grp)}
+        for g in present:
+            rows[f"{g}_only"] = {"unit": names[g], **ci(grp == g, prop_units)}
 
     ref = json.loads((g2_dir / "gate2.json").read_text())["inputs"]["bootstrap"]
     got = rows["gate2_rule"]
@@ -81,7 +83,7 @@ def main() -> None:
          "note": "diagnostic only; Gate 2 rule (image units) unchanged"}, indent=2) + "\n")
     lines = [f"# Gate 2 (a) difference under different bootstrap units ({stamp:%Y-%m-%d})", "",
              "Diagnostic only; the Gate 2 rule (image units) is unchanged. Decoder - oracle mIoU, pp, "
-             f"IIT-AFF val, clean, t = 0, {args.n_boot} resamples, seed {args.seed}.", "",
+             f"{cfg['args']['train_run']} -> val, clean, t = 0, {args.n_boot} resamples, seed {args.seed}.", "",
              "| row | unit | crops | units | diff | 95 % CI | width |", "|---|---|---|---|---|---|---|"]
     lines += [f"| {k} | {r['unit']} | {r['crops']} | {r['units']} | {r['diff_pp']:+.2f} | "
               f"[{r['ci95_pp'][0]:+.2f}, {r['ci95_pp'][1]:+.2f}] | {r['width_pp']:.2f} |" for k, r in rows.items()]

@@ -131,7 +131,8 @@ def main() -> None:
     heads = load_heads(train_dir, tcfg, device)
 
     fbw_ts = () if args.no_fbw else (0, T)
-    name = f"eval_{targs['dataset']}_{args.split}_clean_main" + (f"_{args.tag}" if args.tag else "")
+    kind = f"_{targs['split_kind']}" if targs["dataset"] == "umd" else ""      # UMD category / novel
+    name = f"eval_{targs['dataset']}{kind}_{args.split}_clean_main" + (f"_{args.tag}" if args.tag else "")
     out = args.out_root / f"{name}_{datetime.now():%Y%m%d-%H%M%S}"
     out.mkdir(parents=True, exist_ok=False)
     config = {"args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
