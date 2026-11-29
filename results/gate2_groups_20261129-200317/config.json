@@ -1,0 +1,8 @@
+{
+  "eval_run": "results/eval_iit_aff_val_clean_main_20261129-171033",
+  "t": 0,
+  "split": "val",
+  "condition": "clean",
+  "decoder": "mean over seeds of the per-seed score; counts summed over crops of each cell",
+  "part_share": "part pixels / silhouette pixels per crop (silhouette = all labelled pixels in the crop, incl. neighbouring objects; from oracle counts), median over crops with the class"
+}

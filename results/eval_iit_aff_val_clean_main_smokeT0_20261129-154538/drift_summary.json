@@ -1,0 +1,44 @@
+{
+  "n_crops": 16,
+  "definition": "||rep(t) - rep(0)|| / ||rep(0)|| (full map) on every 10-th crop",
+  "pcoder1": {
+    "mean": [
+      0.0
+    ],
+    "median": [
+      0.0
+    ]
+  },
+  "pcoder2": {
+    "mean": [
+      0.0
+    ],
+    "median": [
+      0.0
+    ]
+  },
+  "pcoder3": {
+    "mean": [
+      0.0
+    ],
+    "median": [
+      0.0
+    ]
+  },
+  "pcoder4": {
+    "mean": [
+      0.0
+    ],
+    "median": [
+      0.0
+    ]
+  },
+  "pcoder5": {
+    "mean": [
+      0.0
+    ],
+    "median": [
+      0.0
+    ]
+  }
+}

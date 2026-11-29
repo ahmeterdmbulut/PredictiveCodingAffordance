@@ -1,0 +1,15 @@
+{
+  "note": "Decoder + category read-out, fixed 2026-11-29 before any decoder result (CLAUDE.md 'Decoder decisions'). Do not tune on test.",
+  "hidden_dim": 64,
+  "threshold_logit": 0.0,
+  "loss": {"bce_weight": 1.0, "dice_weight": 1.0, "dice_smooth": 1.0},
+  "standardizer": {"n_crops": 1024, "seed": 0, "std_min": 0.001},
+  "optimizer": {"name": "AdamW", "lr": 0.001, "weight_decay": 0.0001},
+  "batch_size": 16,
+  "max_epochs": 30,
+  "patience": 5,
+  "flip_p": 0.5,
+  "seeds": [0, 1, 2],
+  "num_workers": 4,
+  "eval": {"T": 10, "readout_chunk": 4, "drift_stride": 10, "n_boot": 10000, "boot_seed": 0}
+}

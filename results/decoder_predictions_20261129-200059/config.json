@@ -1,0 +1,38 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_iit_aff_20261129-154404",
+    "objmask_run": "results/objmask_iit_aff_val_20261129-153808",
+    "decoder_seed": 0,
+    "n_per_group": 6,
+    "n_per_affordance": 2,
+    "seed": 0,
+    "device": "cuda",
+    "out_root": "results"
+  },
+  "t": 0,
+  "features": "plain VGG16 (== PVGG16 t = 0)",
+  "split": "val",
+  "colors": {
+    "TP": [
+      0,
+      200,
+      0
+    ],
+    "FP": [
+      230,
+      0,
+      0
+    ],
+    "FN": [
+      0,
+      90,
+      255
+    ],
+    "invalid": [
+      40,
+      40,
+      40
+    ]
+  },
+  "git_commit": "32e2c315dd897f267c91850a22b603e248a3b945"
+}

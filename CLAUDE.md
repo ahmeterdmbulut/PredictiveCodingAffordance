@@ -22,6 +22,15 @@ improvement in object-category recognition on the same images?
   one sigmoid map per affordance) and a linear category read-out on the same
   features. Both trained on CLEAN images at t = 0, then evaluated unchanged at
   every timestep and degradation.
+- Decoder decisions (fixed 2026-11-29 before any decoder result; numbers in
+  configs/decoder.json): sigmoid per affordance, threshold 0.5 (never tuned);
+  loss BCE + per-class soft Dice (1:1, no frequency weights); hypercolumn MLP
+  on pc1..pc5 (fixed per-channel standardisation from clean train at t = 0,
+  1x1 conv -> 64 per scale, bilinear upsample, sum, ReLU, 1x1 -> K);
+  category read-out = linear on valid-weighted mean-pooled pc1..pc5;
+  horizontal flip only; AdamW lr 1e-3, wd 1e-4, batch 16, <= 30 epochs,
+  best val epoch per head (mIoU / top-1), patience 5. Training uses plain
+  VGG16 features (equal to PVGG16 t = 0 reps, tests/test_features.py).
 - Datasets: IIT-AFF (main; work on object crops from bounding boxes so that
   affordance and category use the same input) and UMD RGB-D Part Affordance
   (RGB only; category split and novel split). Code must be dataset-agnostic.
@@ -119,6 +128,18 @@ the code needs (margin, seeds, split files) go to configs/.
   only when the degradation loss exceeds a margin fixed on validation.
 - Break results down by part size (small vs large parts).
 - 3 decoder seeds; bootstrap confidence intervals over test images.
+- Bootstrap units (approved 2026-11-29, after Gate 2; applies to all later
+  analyses, not to the Gate 2 rule): IIT-AFF lab frames = recording session,
+  IIT-AFF ImageNet photos = image (stem), UMD = tool (all frames of one
+  physical tool). Resample units within strata: IIT-AFF imagenet and lab
+  separately; UMD one stratum. Paired (same units for both conditions), mIoU
+  from summed counts (src.analysis.bootstrap_unit, strata=). Top-1 uses the
+  same units (grouped top-1 bootstrap still to be written). Report the number
+  of units with every CI; few units (20 lab sessions in IIT val, 8-51 UMD
+  tools) make the percentile CI approximate. Reason: near-identical frames of
+  one session / tool are not independent (image-level CI of Gate 2 (a) was
+  [+3.52, +6.27] pp, session-level stratified [+0.75, +7.15],
+  results/gate2_bootstrap_units_20261129-205053).
 ## Baselines and controls (all run with the same number of timesteps)
 1. t = 0 (no PC) - main baseline.
 2. Random and shuffled feedback weights - sanity check only.
@@ -161,9 +182,23 @@ Optional if time: PEfficientNetB0; CORnet-S as an external recurrent reference.
   15.10 -> 17.60; 4.65 -> 6.05. All four rules pass
   (results/gate1_summary_20261121-075640). Clean-image feature drift at t = 15:
   pc1..pc5 = 0.04, 0.08, 0.12, 0.17, 0.14 (settles by t ~ 5).
-- Gate 2: decoder beats the object-mask baseline, seeds agree, and on
-  clean images score(t = 10) is close to score(t = 0). If not -> Plan B1:
-  image-level multi-label affordance prediction (mAP).
+- Gate 2 (rule fixed 2026-11-29 before any decoder result, src/gate2.py).
+  IIT-AFF val, clean, fixed + PCoderN, 3 decoder seeds, threshold 0.5, mIoU
+  excluding background:
+  (a) part-level information: mean over seeds of mIoU(t = 0) > object-mask
+  oracle mIoU, AND paired bootstrap 95 % CI of (decoder - oracle) mIoU has
+  lower bound > 0 (resample whole images by stem, mIoU from summed counts,
+  decoder counts = seed mean per crop). No fixed margin. Diagnostic only:
+  decoder mIoU with predictions restricted to the oracle silhouette.
+  (b) seeds agree: std over seeds (ddof 1) of mIoU(t = 0) <= 1.0 pp and of
+  category top-1(t = 0) <= 1.0 pp.
+  (c) clean stability, reported but NOT a Plan B1 trigger:
+  |mean mIoU(10) - mean mIoU(0)| <= 2.0 pp, every seed <= 3.0 pp, top-1
+  <= 2.0 pp. If (c) fails: stop and report with drift log and per-layer
+  analysis (may be a finding, e.g. feedback suppresses fine detail).
+  Only (a) and (b) decide: if either fails -> Plan B1: image-level
+  multi-label affordance prediction (mAP). Gate 2 is decided on IIT-AFF val;
+  UMD gets the same numbers reported.
 ## Environment
 - Develop on MacBook (Apple Silicon: mps or cpu); synced through git (push on
   Mac, pull and run on Windows). All real experiments (anything reported) run

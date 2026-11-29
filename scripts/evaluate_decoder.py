@@ -1,0 +1,184 @@
+"""Evaluate a trained decoder run with PVGG16 (fixed + PCoderN) at t = 0..T on clean crops.
+
+Usage (repo root):
+  python scripts/evaluate_decoder.py --train-run results/train_decoder_iit_aff_<stamp> --split val --device cuda
+  python scripts/evaluate_decoder.py --train-run <run> --split val --n-crops 64 --tag smoke
+Writes results/eval_<dataset>_<split>_clean_main[_<tag>]_<timestamp>/ with config.json, counts.npz,
+metrics.json, drift.npz, drift_summary.json, timing.json. The test split needs --allow-test
+(only after Gate 2, with the user's go-ahead). On the full val split, t = 0 counts are compared
+with the plain-VGG16 val counts saved by training (t = 0 consistency check).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import sys
+import warnings
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import Subset
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.datasets import build_dataset  # noqa: E402
+from src.evaluate import load_heads, run_condition  # noqa: E402
+from src.gate1 import drift_summary  # noqa: E402
+from src.load_predify import DEFAULT_C_SQRT_PATH, HP_SETS, build_pvgg16, c_sqrt_values, get_device  # noqa: E402
+from src.metrics import iou_f1, nanmean_last, segmentation_scores, top1_correct  # noqa: E402
+from src.train_decoder import make_loader  # noqa: E402
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--train-run", type=Path, required=True)
+    p.add_argument("--split", choices=["val", "test"], default="val")
+    p.add_argument("--allow-test", action="store_true")
+    p.add_argument("--device", default=None)
+    p.add_argument("--T", type=int, default=None, help="default: configs/decoder.json eval.T")
+    p.add_argument("--batch-size", type=int, default=16)
+    p.add_argument("--n-crops", type=int, default=None, help="first N crops (smoke runs only)")
+    p.add_argument("--num-workers", type=int, default=4)
+    p.add_argument("--no-fbw", action="store_true", help="skip weighted F-beta (CPU-heavy; speed tests)")
+    p.add_argument("--log-every", type=int, default=10, help="progress line every N batches (0 = off)")
+    p.add_argument("--tag", default="")
+    p.add_argument("--weights-dir", type=Path, default=ROOT / "weights/predify/weights_pvgg16_imagenet")
+    p.add_argument("--external-dir", type=Path, default=ROOT / "external")
+    p.add_argument("--out-root", type=Path, default=ROOT / "results")
+    return p.parse_args()
+
+
+def miou_curve(counts: np.ndarray) -> np.ndarray:
+    """counts [..., N, K, 3] -> mIoU [...] (sum over crops first)."""
+    iou, _ = iou_f1(counts.sum(axis=-3))
+    return nanmean_last(iou)
+
+
+def t0_consistency(train_dir: Path, counts: np.ndarray, cat_logits: np.ndarray | None, seeds: list[int]) -> dict:
+    """PVGG16 t = 0 val counts vs the plain-VGG16 val counts of the selected checkpoint (saved in training)."""
+    out = {}
+    for s, seed in enumerate(seeds):
+        ref = np.load(train_dir / f"seed{seed}" / "val_t0.npz")
+        d = np.abs(counts[s, 0].astype(np.int64) - ref["counts"].astype(np.int64))
+        rec = {"counts_equal": bool(d.max() == 0), "max_abs_count_diff": int(d.max()),
+               "total_abs_count_diff": int(d.sum()), "total_count": int(ref["counts"].sum()),
+               "rel_diff": float(d.sum() / max(ref["counts"].sum(), 1)),
+               "miou_abs_diff": float(abs(miou_curve(counts[s, 0]) - miou_curve(ref["counts"])))}
+        if cat_logits is not None and ref["cat_logits"].size:
+            rec["cat_logits_max_abs_diff"] = float(np.abs(cat_logits[s, 0] - ref["cat_logits"]).max())
+            rec["cat_argmax_equal"] = bool((cat_logits[s, 0].argmax(1) == ref["cat_logits"].argmax(1)).all())
+        out[str(seed)] = rec
+    out["pass"] = all(r["rel_diff"] <= 1e-6 and r.get("cat_argmax_equal", True) for r in out.values() if isinstance(r, dict))
+    return out
+
+
+def summarize(rec, names: tuple[str, ...], seeds: list[int]) -> dict:
+    """Per seed and t: mIoU, mean F1, top-1; seed means; silhouette-restricted mIoU; oracle; groups."""
+    m = {"n_crops": int(len(rec.ids)), "seeds": seeds,
+         "miou": miou_curve(rec.counts).tolist(),                       # [S][T+1]
+         "miou_silhouette": miou_curve(rec.counts_sil).tolist(),
+         "miou_seed_mean_counts": miou_curve(rec.counts.mean(axis=0)).tolist(),
+         "oracle": segmentation_scores(rec.object_mask_counts, names)}
+    _, f1 = iou_f1(rec.counts.sum(axis=2))
+    m["mean_f1"] = nanmean_last(f1).tolist()
+    m["per_class_t0"] = {str(seed): segmentation_scores(rec.counts[s, 0], names) for s, seed in enumerate(seeds)}
+    T = rec.counts.shape[1] - 1
+    m[f"per_class_t{T}"] = {str(seed): segmentation_scores(rec.counts[s, T], names) for s, seed in enumerate(seeds)}
+    if rec.cat_logits is not None:
+        m["top1"] = top1_correct(rec.cat_logits, rec.category).mean(axis=-1).tolist()   # [S][T+1]
+    if rec.fbw is not None:                                           # [S, n_ts, N, K]
+        with warnings.catch_warnings():                               # classes absent from every crop -> NaN
+            warnings.simplefilter("ignore", RuntimeWarning)
+            per_class = np.nanmean(rec.fbw, axis=2)                    # [S, n_ts, K]: mean over crops with the class
+        m["fbw"] = {"protocol": "per crop and affordance present, mean over crops, then over affordances",
+                    "t": rec.fbw_ts.tolist(), "mean": nanmean_last(per_class).tolist(),
+                    "per_class_seed_mean": {str(t): dict(zip(names, per_class[:, i].mean(0).tolist()))
+                                            for i, t in enumerate(rec.fbw_ts.tolist())}}
+    m["groups"] = {}
+    for g in sorted(set(rec.groups.tolist())):
+        sel = rec.groups == g
+        m["groups"][g] = {"n_crops": int(sel.sum()), "miou": miou_curve(rec.counts[:, :, sel]).tolist(),
+                          "oracle_miou": float(miou_curve(rec.object_mask_counts[sel]))}
+        if rec.cat_logits is not None:
+            m["groups"][g]["top1"] = top1_correct(rec.cat_logits[:, :, sel], rec.category[sel]).mean(-1).tolist()
+    return m
+
+
+def main() -> None:
+    args = parse_args()
+    if args.split == "test" and not args.allow_test:
+        sys.exit("The test split needs --allow-test (only after Gate 2, with the user's go-ahead).")
+    train_dir = args.train_run if args.train_run.is_absolute() else ROOT / args.train_run
+    tcfg = json.loads((train_dir / "config.json").read_text())
+    dcfg = tcfg["decoder_config"]
+    T = args.T if args.T is not None else dcfg["eval"]["T"]
+    device = get_device(args.device)
+    torch.backends.cudnn.benchmark = False
+    torch.manual_seed(0)
+
+    targs = tcfg["args"]
+    kw = {"split_kind": targs["split_kind"]} if targs["dataset"] == "umd" else {}
+    ds = build_dataset(targs["dataset"], args.split, **kw)
+    sub = ds if args.n_crops is None else Subset(ds, list(range(min(args.n_crops, len(ds)))))
+    loader = make_loader(sub, args.batch_size, args.num_workers)
+    net = build_pvgg16(weights_dir=args.weights_dir, external_dir=args.external_dir,
+                       pcoder_type="PCoderN", hp_set="fixed", device=device)
+    heads = load_heads(train_dir, tcfg, device)
+
+    fbw_ts = () if args.no_fbw else (0, T)
+    name = f"eval_{targs['dataset']}_{args.split}_clean_main" + (f"_{args.tag}" if args.tag else "")
+    out = args.out_root / f"{name}_{datetime.now():%Y%m%d-%H%M%S}"
+    out.mkdir(parents=True, exist_ok=False)
+    config = {"args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
+              | {"out_root": "results", "train_run": train_dir.relative_to(ROOT).as_posix()},
+              "T": T, "n_crops": len(sub), "condition": "clean", "pc_variant": "main (fixed + PCoderN)",
+              "hp_values": HP_SETS["fixed"], "c_sqrt": c_sqrt_values(net),
+              "c_sqrt_file": DEFAULT_C_SQRT_PATH.relative_to(ROOT).as_posix(),
+              "threshold_logit": dcfg["threshold_logit"], "fbw_ts": list(fbw_ts), "pid": os.getpid(), "readout_chunk": dcfg["eval"]["readout_chunk"],
+              "drift": f"||rep(t) - rep(0)|| / ||rep(0)|| (full map) on every {dcfg['eval']['drift_stride']}-th crop",
+              "torch": torch.__version__, "platform": platform.platform(),
+              "cuda_device": torch.cuda.get_device_name() if device.type == "cuda" else None}
+    (out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
+    print(f"Writing to {out.relative_to(ROOT).as_posix()} ({len(sub)} crops, T = {T}, batch {args.batch_size}, "
+          f"pid {os.getpid()})", flush=True)
+
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+    rec = run_condition(net, heads, loader, T, device, dcfg["threshold_logit"],
+                        dcfg["eval"]["readout_chunk"], dcfg["eval"]["drift_stride"], fbw_ts=fbw_ts,
+                        log_every=args.log_every)
+    arrays = {k: v for k, v in asdict(rec).items() if isinstance(v, np.ndarray)}
+    np.savez_compressed(out / "counts.npz", **{k: v for k, v in arrays.items() if not k.startswith("drift")})
+    metrics = summarize(rec, ds.affordance_names, heads.seeds)
+    if args.split == "val" and len(sub) == tcfg["n_val"]:      # same crops as the training-time val pass
+        metrics["t0_consistency"] = t0_consistency(train_dir, rec.counts, rec.cat_logits, heads.seeds)
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    if rec.drift is not None:
+        np.savez_compressed(out / "drift.npz", drift=rec.drift, rows=rec.drift_rows)
+        (out / "drift_summary.json").write_text(json.dumps(
+            {"n_crops": int(rec.drift.shape[1]), "definition": config["drift"], **drift_summary(rec.drift)},
+            indent=2) + "\n")
+    timing = {"seconds": rec.seconds, "s_per_image": rec.seconds / len(sub)}
+    if device.type == "cuda":
+        timing["gpu_memory"] = {"max_allocated_gb": torch.cuda.max_memory_allocated() / 1e9,
+                                "max_reserved_gb": torch.cuda.max_memory_reserved() / 1e9}
+    (out / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
+    for s, seed in enumerate(heads.seeds):
+        line = f"seed {seed}: mIoU t=0 {metrics['miou'][s][0]:.4f} -> t={T} {metrics['miou'][s][T]:.4f}"
+        if "top1" in metrics:
+            line += f" | top-1 {metrics['top1'][s][0]:.4f} -> {metrics['top1'][s][T]:.4f}"
+        print(line)
+    print(f"oracle mIoU {metrics['oracle']['miou']:.4f}; {timing['s_per_image']:.3f} s/image; "
+          f"{json.dumps(timing.get('gpu_memory', {}))}")
+    if "t0_consistency" in metrics:
+        print(f"t = 0 consistency: {'PASS' if metrics['t0_consistency']['pass'] else 'FAIL'}")
+    print(f"Saved to {out.relative_to(ROOT).as_posix()}")
+
+
+if __name__ == "__main__":
+    main()

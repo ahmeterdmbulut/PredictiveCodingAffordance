@@ -1,0 +1,409 @@
+{
+ "t": 0,
+ "A_group_affordance": {
+  "imagenet": {
+   "contain": {
+    "crops_with": 508,
+    "median_part_share_of_object": 0.6154572689511297,
+    "iou_decoder": 0.6751940289494306,
+    "iou_restricted": 0.7529572415154813,
+    "iou_oracle": 0.5500185983480045
+   },
+   "cut": {
+    "crops_with": 74,
+    "median_part_share_of_object": 0.5807925933989155,
+    "iou_decoder": 0.2643706269341364,
+    "iou_restricted": 0.3011862500369249,
+    "iou_oracle": 0.5754269747977355
+   },
+   "display": {
+    "crops_with": 365,
+    "median_part_share_of_object": 1.0,
+    "iou_decoder": 0.7037021334312228,
+    "iou_restricted": 0.7869197376101676,
+    "iou_oracle": 1.0
+   },
+   "engine": {
+    "crops_with": 90,
+    "median_part_share_of_object": 0.7156803192207375,
+    "iou_decoder": 0.4223303875141051,
+    "iou_restricted": 0.4660754693963856,
+    "iou_oracle": 0.70713265853888
+   },
+   "grasp": {
+    "crops_with": 685,
+    "median_part_share_of_object": 0.37083333333333335,
+    "iou_decoder": 0.3960843659353399,
+    "iou_restricted": 0.476148313618365,
+    "iou_oracle": 0.4139408037079585
+   },
+   "hit": {
+    "crops_with": 89,
+    "median_part_share_of_object": 0.7879129129129129,
+    "iou_decoder": 0.6240041087868154,
+    "iou_restricted": 0.6751324553120068,
+    "iou_oracle": 0.7892337756438875
+   },
+   "pound": {
+    "crops_with": 104,
+    "median_part_share_of_object": 0.37153612634306576,
+    "iou_decoder": 0.26571276010242,
+    "iou_restricted": 0.29925531586588977,
+    "iou_oracle": 0.4749318916323226
+   },
+   "support": {
+    "crops_with": 109,
+    "median_part_share_of_object": 0.6927797833935018,
+    "iou_decoder": 0.3201327367768945,
+    "iou_restricted": 0.3408303285289475,
+    "iou_oracle": 0.7680367868101694
+   },
+   "w-grasp": {
+    "crops_with": 358,
+    "median_part_share_of_object": 0.7735247908171706,
+    "iou_decoder": 0.5987456399408831,
+    "iou_restricted": 0.6663848017142238,
+    "iou_oracle": 0.6893399478309522
+   }
+  },
+  "lab": {
+   "contain": {
+    "crops_with": 715,
+    "median_part_share_of_object": 0.45849601086402986,
+    "iou_decoder": 0.6837315205799616,
+    "iou_restricted": 0.7140923493125376,
+    "iou_oracle": 0.4886062886954051
+   },
+   "cut": {
+    "crops_with": 312,
+    "median_part_share_of_object": 0.12596194619366857,
+    "iou_decoder": 0.3201789996681053,
+    "iou_restricted": 0.3343115162047711,
+    "iou_oracle": 0.16379245710133183
+   },
+   "display": {
+    "crops_with": 34,
+    "median_part_share_of_object": 0.5627007764780246,
+    "iou_decoder": 0.6492611787791057,
+    "iou_restricted": 0.7583468769166056,
+    "iou_oracle": 0.6088477167103306
+   },
+   "engine": {
+    "crops_with": 119,
+    "median_part_share_of_object": 0.7112593173793644,
+    "iou_decoder": 0.6744151161505997,
+    "iou_restricted": 0.7238134644145714,
+    "iou_oracle": 0.5440383756109963
+   },
+   "grasp": {
+    "crops_with": 1197,
+    "median_part_share_of_object": 0.3002993016295311,
+    "iou_decoder": 0.5787399162056063,
+    "iou_restricted": 0.6411458259594297,
+    "iou_oracle": 0.332191446607884
+   },
+   "hit": {
+    "crops_with": 414,
+    "median_part_share_of_object": 0.5413197403128058,
+    "iou_decoder": 0.8037933919595558,
+    "iou_restricted": 0.8288503988128714,
+    "iou_oracle": 0.4982435106359766
+   },
+   "pound": {
+    "crops_with": 352,
+    "median_part_share_of_object": 0.08953932556464803,
+    "iou_decoder": 0.30565383603849483,
+    "iou_restricted": 0.33608198539183104,
+    "iou_oracle": 0.0940569114293227
+   },
+   "support": {
+    "crops_with": 381,
+    "median_part_share_of_object": 0.1362046663153356,
+    "iou_decoder": 0.2920842921304339,
+    "iou_restricted": 0.3099614510661922,
+    "iou_oracle": 0.14761177799155129
+   },
+   "w-grasp": {
+    "crops_with": 95,
+    "median_part_share_of_object": 0.5607206142941524,
+    "iou_decoder": 0.5626780853735377,
+    "iou_restricted": 0.6386506045817485,
+    "iou_oracle": 0.4645107010419371
+   }
+  }
+ },
+ "B_single_multi": {
+  "imagenet/single": {
+   "crops": 638,
+   "n_affordances": 9,
+   "miou_decoder": 0.3528496824249818,
+   "miou_restricted": 0.3981484397244183,
+   "miou_oracle": 1.0
+  },
+  "imagenet/multi": {
+   "crops": 872,
+   "n_affordances": 8,
+   "miou_decoder": 0.44168608555873745,
+   "miou_restricted": 0.4923816273783239,
+   "miou_oracle": 0.5786634197471919
+  },
+  "lab/single": {
+   "crops": 29,
+   "n_affordances": 1,
+   "miou_decoder": 0.8909839692260322,
+   "miou_restricted": 0.9405310864912075,
+   "miou_oracle": 1.0
+  },
+  "lab/multi": {
+   "crops": 1266,
+   "n_affordances": 9,
+   "miou_decoder": 0.5396395796048838,
+   "miou_restricted": 0.5852654252050438,
+   "miou_oracle": 0.36844685534431953
+  }
+ },
+ "C_group_category": {
+  "imagenet/bowl": {
+   "crops": 220,
+   "affordances": [
+    "contain",
+    "grasp",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.4512436435809482,
+   "miou_oracle": 0.4213257631445568,
+   "top1": 0.8924242424242423
+  },
+  "imagenet/tvm": {
+   "crops": 365,
+   "affordances": [
+    "display"
+   ],
+   "miou_decoder": 0.7440399668851881,
+   "miou_oracle": 1.0,
+   "top1": 0.9844748858447488
+  },
+  "imagenet/pan": {
+   "crops": 109,
+   "affordances": [
+    "contain",
+    "grasp",
+    "support"
+   ],
+   "miou_decoder": 0.3373738285175874,
+   "miou_oracle": 0.6268282211120938,
+   "top1": 0.8685015290519879
+  },
+  "imagenet/hammer": {
+   "crops": 104,
+   "affordances": [
+    "grasp",
+    "pound"
+   ],
+   "miou_decoder": 0.36293377465899274,
+   "miou_oracle": 0.5028218063179621,
+   "top1": 0.8621794871794871
+  },
+  "imagenet/knife": {
+   "crops": 75,
+   "affordances": [
+    "cut",
+    "grasp"
+   ],
+   "miou_decoder": 0.30070831577306134,
+   "miou_oracle": 0.5066468437515822,
+   "top1": 0.8444444444444444
+  },
+  "imagenet/cup": {
+   "crops": 215,
+   "affordances": [
+    "contain",
+    "grasp",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.4178629231277819,
+   "miou_oracle": 0.6697780577441267,
+   "top1": 0.9224806201550388
+  },
+  "imagenet/drill": {
+   "crops": 90,
+   "affordances": [
+    "engine",
+    "grasp"
+   ],
+   "miou_decoder": 0.3191286262620075,
+   "miou_oracle": 0.5042989112220614,
+   "top1": 0.8814814814814815
+  },
+  "imagenet/racket": {
+   "crops": 90,
+   "affordances": [
+    "grasp",
+    "hit"
+   ],
+   "miou_decoder": 0.49639207213684494,
+   "miou_oracle": 0.5057578972819452,
+   "top1": 0.9037037037037037
+  },
+  "imagenet/spatula": {
+   "crops": 111,
+   "affordances": [
+    "contain",
+    "grasp",
+    "support"
+   ],
+   "miou_decoder": 0.20834033900646678,
+   "miou_oracle": 0.6783132530222269,
+   "top1": 0.7417417417417417
+  },
+  "imagenet/bottle": {
+   "crops": 131,
+   "affordances": [
+    "contain",
+    "grasp"
+   ],
+   "miou_decoder": 0.29240715366105,
+   "miou_oracle": 0.5013523604491871,
+   "top1": 0.9007633587786259
+  },
+  "lab/bowl": {
+   "crops": 124,
+   "affordances": [
+    "contain",
+    "cut",
+    "engine",
+    "grasp",
+    "hit",
+    "support"
+   ],
+   "miou_decoder": 0.3073066845447883,
+   "miou_oracle": 0.21834922758854045,
+   "top1": 1.0
+  },
+  "lab/tvm": {
+   "crops": 17,
+   "affordances": [
+    "contain",
+    "display",
+    "grasp",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.48772927810913247,
+   "miou_oracle": 0.250029710227462,
+   "top1": 1.0
+  },
+  "lab/pan": {
+   "crops": 100,
+   "affordances": [
+    "contain",
+    "cut",
+    "grasp",
+    "hit",
+    "pound",
+    "support",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.40768333420465347,
+   "miou_oracle": 0.19877747631433992,
+   "top1": 0.62
+  },
+  "lab/hammer": {
+   "crops": 216,
+   "affordances": [
+    "contain",
+    "cut",
+    "engine",
+    "grasp",
+    "hit",
+    "pound",
+    "support",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.24520521359156963,
+   "miou_oracle": 0.25508707911120576,
+   "top1": 0.6095679012345678
+  },
+  "lab/knife": {
+   "crops": 166,
+   "affordances": [
+    "contain",
+    "cut",
+    "grasp",
+    "hit",
+    "pound",
+    "support"
+   ],
+   "miou_decoder": 0.35770591622786396,
+   "miou_oracle": 0.28825280815465326,
+   "top1": 0.8574297188755019
+  },
+  "lab/cup": {
+   "crops": 67,
+   "affordances": [
+    "contain",
+    "grasp",
+    "pound",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.3613702989583342,
+   "miou_oracle": 0.25900694604944857,
+   "top1": 1.0
+  },
+  "lab/drill": {
+   "crops": 98,
+   "affordances": [
+    "contain",
+    "engine",
+    "grasp",
+    "pound",
+    "support",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.30612245688058276,
+   "miou_oracle": 0.22645481355798006,
+   "top1": 0.9727891156462586
+  },
+  "lab/racket": {
+   "crops": 216,
+   "affordances": [
+    "contain",
+    "cut",
+    "grasp",
+    "hit",
+    "pound",
+    "support"
+   ],
+   "miou_decoder": 0.317250348625343,
+   "miou_oracle": 0.20002947968873683,
+   "top1": 0.9645061728395061
+  },
+  "lab/spatula": {
+   "crops": 178,
+   "affordances": [
+    "contain",
+    "cut",
+    "grasp",
+    "hit",
+    "pound",
+    "support",
+    "w-grasp"
+   ],
+   "miou_decoder": 0.29855550436404926,
+   "miou_oracle": 0.2063332869878372,
+   "top1": 0.750936329588015
+  },
+  "lab/bottle": {
+   "crops": 113,
+   "affordances": [
+    "contain",
+    "cut",
+    "display",
+    "grasp",
+    "pound"
+   ],
+   "miou_decoder": 0.3632449529477137,
+   "miou_oracle": 0.23529859352480248,
+   "top1": 0.9557522123893806
+  }
+ }
+}

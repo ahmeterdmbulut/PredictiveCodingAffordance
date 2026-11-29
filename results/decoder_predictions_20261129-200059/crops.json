@@ -1,0 +1,3054 @@
+{
+ "overview_imagenet": [
+  {
+   "row": 619,
+   "id": "iit/ILSVRC2014_train_00007696/box0",
+   "group": "imagenet",
+   "category": "bowl",
+   "category_pred": "bowl",
+   "decoder_counts": {
+    "contain": [
+     17986,
+     245,
+     1310
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     751,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     202,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     5415,
+     5008,
+     135
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     19296,
+     5550,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     5550,
+     19296,
+     0
+    ]
+   }
+  },
+  {
+   "row": 964,
+   "id": "iit/ILSVRC2014_train_00048377/box1",
+   "group": "imagenet",
+   "category": "cup",
+   "category_pred": "cup",
+   "decoder_counts": {
+    "contain": [
+     1807,
+     423,
+     129
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     13,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     15963,
+     1423,
+     1458
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     1936,
+     17421,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     17421,
+     1936,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1022,
+   "id": "iit/ILSVRC2014_train_00057025/box0",
+   "group": "imagenet",
+   "category": "bowl",
+   "category_pred": "bowl",
+   "decoder_counts": {
+    "contain": [
+     17337,
+     4420,
+     1708
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     19,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     19045,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 2065,
+   "id": "iit/n03624134_11246/box0",
+   "group": "imagenet",
+   "category": "knife",
+   "category_pred": "knife",
+   "decoder_counts": {
+    "contain": [
+     0,
+     5938,
+     0
+    ],
+    "cut": [
+     10,
+     405,
+     1749
+    ],
+    "display": [
+     0,
+     10,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     3258,
+     516,
+     624
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     228,
+     0
+    ],
+    "support": [
+     0,
+     22,
+     0
+    ],
+    "w-grasp": [
+     0,
+     75,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     1759,
+     3882,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     3882,
+     1759,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 2254,
+   "id": "iit/n03797390_21258/box0",
+   "group": "imagenet",
+   "category": "cup",
+   "category_pred": "cup",
+   "decoder_counts": {
+    "contain": [
+     446,
+     50,
+     1205
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     1,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     12,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     14883,
+     1862,
+     1010
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     1651,
+     15893,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     15893,
+     1651,
+     0
+    ]
+   }
+  },
+  {
+   "row": 2575,
+   "id": "iit/n04263257_8010/box0",
+   "group": "imagenet",
+   "category": "bowl",
+   "category_pred": "bowl",
+   "decoder_counts": {
+    "contain": [
+     17544,
+     1220,
+     1231
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     521,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     849,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     18775,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "overview_lab": [
+  {
+   "row": 1142,
+   "id": "iit/img15_00000154/box2",
+   "group": "lab",
+   "category": "cup",
+   "category_pred": "cup",
+   "decoder_counts": {
+    "contain": [
+     9319,
+     555,
+     1391
+    ],
+    "cut": [
+     0,
+     37,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     522,
+     0
+    ],
+    "hit": [
+     0,
+     55,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     202
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     6456,
+     317,
+     4091
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     10710,
+     10749,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     202,
+     21257,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     10547,
+     10912,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1275,
+   "id": "iit/img1_00000148/box0",
+   "group": "lab",
+   "category": "tvm",
+   "category_pred": "tvm",
+   "decoder_counts": {
+    "contain": [
+     641,
+     125,
+     165
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     16369,
+     528,
+     2476
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     749,
+     100,
+     876
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     6
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     806,
+     20476,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     18845,
+     2437,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1625,
+     19657,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     6,
+     21276,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1310,
+   "id": "iit/img20_00000058/box2",
+   "group": "lab",
+   "category": "racket",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     45
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1172,
+     159,
+     1389
+    ],
+    "hit": [
+     4400,
+     157,
+     220
+    ],
+    "pound": [
+     3,
+     27,
+     23
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     45,
+     7207,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     2561,
+     4691,
+     0
+    ],
+    "hit": [
+     4620,
+     2632,
+     0
+    ],
+    "pound": [
+     26,
+     7226,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1435,
+   "id": "iit/img21_00000043/box3",
+   "group": "lab",
+   "category": "bottle",
+   "category_pred": "bottle",
+   "decoder_counts": {
+    "contain": [
+     0,
+     2,
+     237
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     349,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     6857,
+     439,
+     3518
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     1,
+     0
+    ],
+    "w-grasp": [
+     0,
+     16,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     237,
+     10375,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     10375,
+     237,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1669,
+   "id": "iit/img41_00000037/box0",
+   "group": "lab",
+   "category": "hammer",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     738,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     5213,
+     195,
+     2708
+    ],
+    "hit": [
+     11028,
+     115,
+     968
+    ],
+    "pound": [
+     421,
+     0,
+     1950
+    ],
+    "support": [
+     0,
+     479,
+     0
+    ],
+    "w-grasp": [
+     0,
+     2,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     7921,
+     14367,
+     0
+    ],
+    "hit": [
+     11996,
+     10292,
+     0
+    ],
+    "pound": [
+     2371,
+     19917,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1747,
+   "id": "iit/img6_00000042/box0",
+   "group": "lab",
+   "category": "hammer",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     69,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1792,
+     184,
+     2094
+    ],
+    "hit": [
+     0,
+     309,
+     0
+    ],
+    "pound": [
+     0,
+     116,
+     1273
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     3886,
+     1273,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1273,
+     3886,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_contain": [
+  {
+   "row": 105,
+   "id": "iit/05_00000115/box1",
+   "group": "lab",
+   "category": "spatula",
+   "category_pred": "spatula",
+   "decoder_counts": {
+    "contain": [
+     2448,
+     20,
+     1742
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     70,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1587,
+     787,
+     88
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     2324,
+     257,
+     3
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     4190,
+     4002,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1675,
+     6517,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     2327,
+     5865,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1524,
+   "id": "iit/img30_00000024/box1",
+   "group": "lab",
+   "category": "hammer",
+   "category_pred": "knife",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     386
+    ],
+    "cut": [
+     0,
+     93,
+     0
+    ],
+    "display": [
+     0,
+     34,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1847,
+     74,
+     1635
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     354,
+     0,
+     1369
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     386,
+     5205,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     3482,
+     2109,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1723,
+     3868,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_cut": [
+  {
+   "row": 1390,
+   "id": "iit/img20_00000128/box1",
+   "group": "lab",
+   "category": "knife",
+   "category_pred": "knife",
+   "decoder_counts": {
+    "contain": [
+     0,
+     103,
+     0
+    ],
+    "cut": [
+     2233,
+     589,
+     1805
+    ],
+    "display": [
+     0,
+     56,
+     0
+    ],
+    "engine": [
+     0,
+     1,
+     0
+    ],
+    "grasp": [
+     674,
+     623,
+     4550
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     47,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     4038,
+     5224,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     5224,
+     4038,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 2077,
+   "id": "iit/n03624134_12747/box0",
+   "group": "imagenet",
+   "category": "knife",
+   "category_pred": "knife",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     622,
+     188,
+     1523
+    ],
+    "display": [
+     0,
+     128,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     726,
+     3025,
+     1655
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     59,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     2145,
+     2381,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     2381,
+     2145,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_display": [
+  {
+   "row": 2429,
+   "id": "iit/n04152593_16592/box0",
+   "group": "imagenet",
+   "category": "tvm",
+   "category_pred": "tvm",
+   "decoder_counts": {
+    "contain": [
+     0,
+     226,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     6431,
+     2309,
+     194
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     100,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     6625,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 2442,
+   "id": "iit/n04152593_2389/box0",
+   "group": "imagenet",
+   "category": "tvm",
+   "category_pred": "tvm",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     13266,
+     1265,
+     4145
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     272,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     17411,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_engine": [
+  {
+   "row": 207,
+   "id": "iit/16_00000362/box1",
+   "group": "lab",
+   "category": "drill",
+   "category_pred": "drill",
+   "decoder_counts": {
+    "contain": [
+     12,
+     0,
+     1182
+    ],
+    "cut": [
+     0,
+     2,
+     0
+    ],
+    "display": [
+     0,
+     145,
+     0
+    ],
+    "engine": [
+     2385,
+     110,
+     2347
+    ],
+    "grasp": [
+     2080,
+     1817,
+     1222
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     1194,
+     8034,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     4732,
+     4496,
+     0
+    ],
+    "grasp": [
+     3302,
+     5926,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 447,
+   "id": "iit/30_00000208/box1",
+   "group": "lab",
+   "category": "drill",
+   "category_pred": "drill",
+   "decoder_counts": {
+    "contain": [
+     0,
+     20,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     2,
+     0
+    ],
+    "engine": [
+     7243,
+     1578,
+     288
+    ],
+    "grasp": [
+     1367,
+     187,
+     563
+    ],
+    "hit": [
+     0,
+     12,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     7531,
+     1930,
+     0
+    ],
+    "grasp": [
+     1930,
+     7531,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_grasp": [
+  {
+   "row": 41,
+   "id": "iit/04_00000348/box1",
+   "group": "lab",
+   "category": "spatula",
+   "category_pred": "spatula",
+   "decoder_counts": {
+    "contain": [
+     0,
+     372,
+     0
+    ],
+    "cut": [
+     0,
+     8,
+     0
+    ],
+    "display": [
+     0,
+     46,
+     0
+    ],
+    "engine": [
+     0,
+     53,
+     0
+    ],
+    "grasp": [
+     1349,
+     853,
+     131
+    ],
+    "hit": [
+     0,
+     0,
+     245
+    ],
+    "pound": [
+     0,
+     237,
+     0
+    ],
+    "support": [
+     584,
+     9,
+     1311
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1480,
+     2140,
+     0
+    ],
+    "hit": [
+     245,
+     3375,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1895,
+     1725,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1452,
+   "id": "iit/img21_00000058/box0",
+   "group": "lab",
+   "category": "hammer",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     136,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     2041,
+     335,
+     1556
+    ],
+    "hit": [
+     4760,
+     454,
+     336
+    ],
+    "pound": [
+     558,
+     7,
+     450
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     42,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     3597,
+     6104,
+     0
+    ],
+    "hit": [
+     5096,
+     4605,
+     0
+    ],
+    "pound": [
+     1008,
+     8693,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_hit": [
+  {
+   "row": 1169,
+   "id": "iit/img18_00000048/box2",
+   "group": "lab",
+   "category": "spatula",
+   "category_pred": "pan",
+   "decoder_counts": {
+    "contain": [
+     3021,
+     69,
+     2493
+    ],
+    "cut": [
+     0,
+     103,
+     0
+    ],
+    "display": [
+     0,
+     391,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     184,
+     316,
+     1172
+    ],
+    "hit": [
+     1832,
+     214,
+     140
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     7,
+     1046
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     5514,
+     4374,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1356,
+     8532,
+     0
+    ],
+    "hit": [
+     1972,
+     7916,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1046,
+     8842,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1329,
+   "id": "iit/img20_00000074/box0",
+   "group": "lab",
+   "category": "hammer",
+   "category_pred": "hammer",
+   "decoder_counts": {
+    "contain": [
+     0,
+     3,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     5714,
+     451,
+     4688
+    ],
+    "hit": [
+     1180,
+     281,
+     629
+    ],
+    "pound": [
+     1166,
+     64,
+     317
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     371,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     10402,
+     3292,
+     0
+    ],
+    "hit": [
+     1809,
+     11885,
+     0
+    ],
+    "pound": [
+     1483,
+     12211,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_pound": [
+  {
+   "row": 13,
+   "id": "iit/04_00000106/box1",
+   "group": "lab",
+   "category": "racket",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     408,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1690,
+     296,
+     247
+    ],
+    "hit": [
+     7250,
+     274,
+     407
+    ],
+    "pound": [
+     0,
+     15,
+     293
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     7,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1937,
+     7950,
+     0
+    ],
+    "hit": [
+     7657,
+     2230,
+     0
+    ],
+    "pound": [
+     293,
+     9594,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1462,
+   "id": "iit/img21_00000067/box2",
+   "group": "lab",
+   "category": "racket",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     660
+    ],
+    "display": [
+     0,
+     46,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     720,
+     272,
+     1303
+    ],
+    "hit": [
+     4100,
+     341,
+     75
+    ],
+    "pound": [
+     0,
+     179,
+     16
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     15,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     660,
+     6214,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     2023,
+     4851,
+     0
+    ],
+    "hit": [
+     4175,
+     2699,
+     0
+    ],
+    "pound": [
+     16,
+     6858,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_support": [
+  {
+   "row": 44,
+   "id": "iit/04_00000356/box0",
+   "group": "lab",
+   "category": "racket",
+   "category_pred": "racket",
+   "decoder_counts": {
+    "contain": [
+     0,
+     1,
+     0
+    ],
+    "cut": [
+     0,
+     116,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1190,
+     318,
+     135
+    ],
+    "hit": [
+     6186,
+     337,
+     119
+    ],
+    "pound": [
+     0,
+     44,
+     0
+    ],
+    "support": [
+     45,
+     0,
+     947
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1325,
+     7297,
+     0
+    ],
+    "hit": [
+     6305,
+     2317,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     992,
+     7630,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "row": 117,
+   "id": "iit/05_00000153/box1",
+   "group": "lab",
+   "category": "spatula",
+   "category_pred": "spatula",
+   "decoder_counts": {
+    "contain": [
+     0,
+     29,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     749,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     848,
+     552,
+     281
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1740,
+     430,
+     29
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     0,
+     0,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1129,
+     1769,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     1769,
+     1129,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "per_affordance_w-grasp": [
+  {
+   "row": 1649,
+   "id": "iit/img36_00000027/box0",
+   "group": "lab",
+   "category": "pan",
+   "category_pred": "pan",
+   "decoder_counts": {
+    "contain": [
+     10207,
+     1217,
+     175
+    ],
+    "cut": [
+     0,
+     17,
+     0
+    ],
+    "display": [
+     0,
+     2,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     1640,
+     384,
+     720
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     1,
+     16,
+     271
+    ],
+    "support": [
+     0,
+     90,
+     0
+    ],
+    "w-grasp": [
+     0,
+     0,
+     62
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     10382,
+     2694,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     2360,
+     10716,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     272,
+     12804,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     62,
+     13014,
+     0
+    ]
+   }
+  },
+  {
+   "row": 1838,
+   "id": "iit/n03063599_4221/box0",
+   "group": "imagenet",
+   "category": "cup",
+   "category_pred": "cup",
+   "decoder_counts": {
+    "contain": [
+     0,
+     273,
+     68
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     55,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     64,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     15,
+     0
+    ],
+    "w-grasp": [
+     15163,
+     6702,
+     7477
+    ]
+   },
+   "oracle_counts": {
+    "contain": [
+     68,
+     22640,
+     0
+    ],
+    "cut": [
+     0,
+     0,
+     0
+    ],
+    "display": [
+     0,
+     0,
+     0
+    ],
+    "engine": [
+     0,
+     0,
+     0
+    ],
+    "grasp": [
+     0,
+     0,
+     0
+    ],
+    "hit": [
+     0,
+     0,
+     0
+    ],
+    "pound": [
+     0,
+     0,
+     0
+    ],
+    "support": [
+     0,
+     0,
+     0
+    ],
+    "w-grasp": [
+     22640,
+     68,
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -208,6 +208,39 @@ s = ds[0]   # image (3, 224, 224), target (K, 224, 224) {0, 1}, valid (224, 224)
 - `UMDDataset(..., return_rank=True)` adds `rank` (7, 224, 224) from `label_rank.mat`, for the
   later rank analysis only.
 
+## Decoder, category read-out and Gate 2
+
+Decisions: CLAUDE.md "Decoder decisions" and "Gates" (Gate 2 rule fixed 2026-11-29 before any
+decoder result); numbers in `configs/decoder.json`. Checkpoints (`*.pt`) and per-crop arrays
+(`*.npz`) are git-ignored and stay on the Windows machine.
+
+```
+python scripts/run_object_mask_baseline.py --dataset iit_aff --split val      # oracle, labels only (~1 min)
+python scripts/train_decoder.py --dataset iit_aff --device cuda              # 3 seeds, clean train, t = 0
+python scripts/evaluate_decoder.py --train-run results/train_decoder_iit_aff_<stamp> --split val --device cuda
+python scripts/summarize_gate2.py --eval-run results/eval_iit_aff_val_clean_main_<stamp> --objmask-run results/objmask_iit_aff_val_<stamp>
+```
+
+- Training uses plain VGG16 features (`src/features.py`), equal to PVGG16 t = 0 reps at all five
+  PCoders (`tests/test_features.py`, max |diff| = 0 on cpu and cuda); evaluation reads every seed out
+  of one PVGG16 pass (fixed + PCoderN) at t = 0..10.
+- `counts.npz` holds TP / FP / FN per (seed, t, crop, affordance), the same with predictions restricted
+  to the oracle silhouette, category logits, oracle counts and weighted F-beta at t = 0 and T; every
+  metric, group breakdown and bootstrap is recomputed from it.
+- Smoke runs: `--n-train 400 --n-val 160 --max-epochs 2 --seeds 0 --tag smoke` (training),
+  `--n-crops 64 --tag smoke` (evaluation). `--split test` needs `--allow-test`.
+- Results and measured numbers: `REPORT_decoder.md`.
+- Pictures of val predictions (decoder vs ground truth vs oracle, seeded crops):
+  `python scripts/plot_decoder_predictions.py --train-run <train run> --objmask-run <oracle val run>`;
+  viewed in `notebooks/02_decoder_predictions.ipynb`.
+- Val numbers by group (ImageNet vs lab; per affordance, single vs multi-affordance crops, per
+  category), from counts.npz only: `python scripts/analyze_gate2_groups.py --eval-run <eval run>`.
+- Gate 2 (a) difference under the bootstrap units approved after Gate 2 (CLAUDE.md "Metrics"),
+  diagnostic only: `python scripts/bootstrap_units_gate2.py --eval-run <eval run> --gate2-summary <gate2 summary>`.
+- `evaluate_decoder.py` prints a progress line every `--log-every` batches (s/image, GPU memory);
+  `--no-fbw` skips the CPU-heavy weighted F-beta (speed tests). Measured alone on the 3060:
+  0.338 s/image at batch 16, t = 0..10.
+
 ## Upstream versions
 
 Upstream repos are cloned into `external/` (git-ignored, never edited).

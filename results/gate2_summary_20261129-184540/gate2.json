@@ -1,0 +1,126 @@
+{
+  "eval_run": "results/eval_iit_aff_val_clean_main_20261129-171033",
+  "objmask_run": "results/objmask_iit_aff_val_20261129-153808",
+  "train_run": "results/train_decoder_iit_aff_20261129-154404",
+  "inputs": {
+    "T": 10,
+    "miou_t0": [
+      0.5221596830794062,
+      0.5203891554432942,
+      0.5248199163803746
+    ],
+    "miou_tT": [
+      0.5241081162403218,
+      0.5224404525574821,
+      0.5275095386188553
+    ],
+    "top1_t0": [
+      0.8762923351158646,
+      0.8727272727272727,
+      0.8734402852049911
+    ],
+    "top1_tT": [
+      0.8777183600713012,
+      0.8723707664884135,
+      0.8730837789661319
+    ],
+    "oracle_miou": 0.47305215306673276,
+    "bootstrap": {
+      "diff": 0.049447009060503366,
+      "ci95": [
+        0.03523388815209496,
+        0.06271957896089261
+      ],
+      "n_boot": 10000,
+      "seed": 0,
+      "n_groups": 1748,
+      "unit": "image (stem)",
+      "decoder_counts": "mean over seeds per crop"
+    }
+  },
+  "rule": {
+    "rules": {
+      "a": {
+        "pass": true,
+        "detail": {
+          "mean_miou_t0": 52.25,
+          "oracle_miou": 47.31,
+          "diff": 4.94,
+          "ci95_low": 3.52,
+          "ci95_high": 6.27
+        },
+        "text": "mean mIoU(0) > oracle mIoU and grouped bootstrap CI lower bound of (decoder - oracle) > 0"
+      },
+      "b": {
+        "pass": true,
+        "detail": {
+          "std_miou_t0": 0.223,
+          "std_top1_t0": 0.189,
+          "max": 1.0
+        },
+        "text": "std over seeds (ddof 1) of mIoU(0) and top-1(0) <= 1.0 pp"
+      },
+      "c": {
+        "pass": true,
+        "detail": {
+          "miou_mean_change": 0.22,
+          "miou_seed_changes": [
+            0.19,
+            0.21,
+            0.27
+          ],
+          "top1_mean_change": 0.02,
+          "T": 10
+        },
+        "text": "clean |mIoU(T) - mIoU(0)| <= 2.0 pp (mean), <= 3.0 pp (each seed); |top-1 change| <= 2.0 pp",
+        "decides": false
+      }
+    },
+    "pass": true,
+    "decision_rules": [
+      "a",
+      "b"
+    ],
+    "c_failed_needs_report": false
+  },
+  "diagnostics": {
+    "miou_silhouette_t0": [
+      0.5706849623000206,
+      0.5699821072603029,
+      0.5725984141783684
+    ],
+    "t0_consistency": {
+      "0": {
+        "counts_equal": false,
+        "max_abs_count_diff": 1,
+        "total_abs_count_diff": 1,
+        "total_count": 41575326,
+        "rel_diff": 2.4052727812645414e-08,
+        "miou_abs_diff": 9.495939590209446e-09,
+        "cat_logits_max_abs_diff": 0.0,
+        "cat_argmax_equal": true
+      },
+      "1": {
+        "counts_equal": false,
+        "max_abs_count_diff": 1,
+        "total_abs_count_diff": 1,
+        "total_count": 41808310,
+        "rel_diff": 2.3918689848979784e-08,
+        "miou_abs_diff": 6.562445586943966e-09,
+        "cat_logits_max_abs_diff": 0.0,
+        "cat_argmax_equal": true
+      },
+      "2": {
+        "counts_equal": false,
+        "max_abs_count_diff": 1,
+        "total_abs_count_diff": 3,
+        "total_count": 41422532,
+        "rel_diff": 7.242435107540022e-08,
+        "miou_abs_diff": 2.9875832918691003e-09,
+        "cat_logits_max_abs_diff": 0.0,
+        "cat_argmax_equal": true
+      },
+      "pass": true
+    }
+  }
+}
