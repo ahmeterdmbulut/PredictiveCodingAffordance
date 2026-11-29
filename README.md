@@ -20,7 +20,7 @@ conda create -n pcaff --override-channels -c conda-forge python=3.11
 conda activate pcaff
 pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
 pip install numpy==2.4.6 pillow==13.0.0 toml==0.10.2 psutil==7.2.2 pytest==9.2.0
-pip install huggingface_hub==2.4.0 pyarrow==26.0.1
+pip install huggingface_hub==2.4.0 pyarrow==26.0.1 scipy==1.17.1
 pip install -e external/predify --no-deps
 python -m pytest tests -v -s
 python scripts/benchmark_pvgg16.py --devices cuda --batch-sizes 1 8 16 24 32
@@ -141,6 +141,72 @@ Top-1 (%), t = 0 -> t = 15 (gain, paired bootstrap 95 % CI), 2,000 images:
 - t = 0 equals plain VGG16 exactly (max |logit diff| = 0) in every run. Speed 0.46 s/image,
   peak 4.2 GB allocated / 5.8 GB reserved.
 - Full tables, pass rule per condition and feature drift: `results/gate1_summary_20261121-075640/summary.md`.
+
+## Datasets (IIT-AFF, UMD Part Affordance)
+
+Data decisions: CLAUDE.md "Data decisions" (frozen 2026-11-29, from labels only) and
+`notebooks/01_data_inspection.ipynb` section G. Raw data is git-ignored; paths come from
+`configs/paths.json` (repo-relative, same on Mac and Windows):
+
+| Key | Folder | Size | Used |
+|---|---|---|---|
+| `iit_aff` | `data/IIT_Affordances_2017/` (`rgb/`, `affordances_labels/`, `object_labels/`, split txt files) | 27 GB | main |
+| `umd_tools` | `data/part-affordance-dataset/` (`tools/`, `category_split.txt`, `novel_split.txt`, `tool_categories.txt`) | 3.3 GB | yes |
+| `umd_clutter` | `data/part-affordance-clutter/` | 0.2 GB | not for now |
+| `cache` | `cache/` (IIT-AFF masks as PNG, built per machine) | | |
+
+Numbers (crop margin, ignore index, drop threshold, lab val fraction, seed) are in
+`configs/datasets.json`. The split files are built once on the Mac from the labels and committed:
+
+- `configs/iit_aff_split.json`: one record per kept object crop (stem, box, category, split, group,
+  session, uid), the dropped boxes with reasons, val/train lab sessions and counts.
+- `configs/umd_split.json`: the manual (`gt_type == "manual"`) frames, train/val/test tools for the
+  `category` and `novel` splits, and the categories without a val tool (expected, not an error).
+
+```
+python scripts/prepare_datasets.py               # Mac, once: split files + PNG cache (refuses to overwrite; --force)
+python scripts/prepare_datasets.py --check       # rebuild from the raw text masks, compare, write nothing
+```
+
+On Windows (or any other machine), after `git pull`:
+
+```
+python scripts/prepare_datasets.py --cache-only  # build the PNG cache, then compare the splits from it
+python -m pytest tests -v                        # includes real-sample alignment checks
+python scripts/plot_dataset_overlays.py          # overlay figures for checking by eye
+```
+
+`--cache-only` never writes split files; it prints a table of counts next to the notebook's numbers
+and exits 1 if a rebuilt split differs from the committed one (only the `created` field may differ).
+`python -m pytest -m slow` rebuilds both splits from the raw text masks (~2 min) and compares them too.
+
+After drops and re-split (IIT-AFF images / crops; UMD tools / frames):
+
+| | train | val | test |
+|---|---|---|---|
+| IIT-AFF | 4,413 / 7,326 | 1,748 / 2,805 | 2,631 / 4,279 |
+| UMD category split | 42 / 3,854 | 12 / 1,100 | 51 / 4,678 |
+| UMD novel split | 68 / 6,245 | 8 / 726 | 29 / 2,661 |
+
+- IIT-AFF drops: 11 images without labels, 32 images with > 25 % of labels outside the boxes,
+  196 boxes without labels (232 boxes in total). Lab val = 20 of 77 train_and_val sessions (57 train),
+  28.8 % of the kept lab frames; every object class is in the whole val split.
+- UMD category split has no val tool for pot, scoop, shears, shovel, tenderizer (one train tool each).
+
+Loading (one interface for both datasets, `src/datasets.py`):
+
+```python
+from src.datasets import build_dataset
+ds = build_dataset("iit_aff", "val")                              # or "umd", split_kind="category" | "novel"
+s = ds[0]   # image (3, 224, 224), target (K, 224, 224) {0, 1}, valid (224, 224), category, uid, id, group
+```
+
+- Crop = box (IIT-AFF) or tight box around the labelled pixels (UMD) + 10 % per side, resized so the
+  long side is 224 (keep aspect), ImageNet-normalized, padded to 224 x 224 (image 0, mask ignore).
+- `target` has one channel per affordance (IIT-AFF 9, UMD 7), background excluded; `valid` is False
+  on padding and ignore pixels, which the loss and metrics leave out.
+- `UMDDataset(..., return_rank=True)` adds `rank` (7, 224, 224) from `label_rank.mat`, for the
+  later rank analysis only.
 
 ## Upstream versions
 

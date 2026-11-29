@@ -1,0 +1,163 @@
+{
+  "figures": [
+    "iit_aff",
+    "umd_category",
+    "umd_novel"
+  ],
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "n": 8,
+  "seed": 0,
+  "out_root": "results",
+  "panels": "frame + raw labels + crop box | 224 input | input + target, not-valid dark grey",
+  "alpha": 0.55,
+  "colors": {
+    "grasp": [
+      230,
+      25,
+      75
+    ],
+    "wrap-grasp": [
+      245,
+      130,
+      48
+    ],
+    "cut": [
+      255,
+      225,
+      25
+    ],
+    "contain": [
+      60,
+      180,
+      75
+    ],
+    "pound": [
+      0,
+      130,
+      200
+    ],
+    "support": [
+      145,
+      30,
+      180
+    ],
+    "scoop": [
+      70,
+      240,
+      240
+    ],
+    "display": [
+      240,
+      50,
+      230
+    ],
+    "engine": [
+      170,
+      110,
+      40
+    ],
+    "hit": [
+      0,
+      0,
+      128
+    ]
+  },
+  "samples": {
+    "iit_aff_train": [
+      "iit/02_00000093/box1",
+      "iit/09_00000139/box0",
+      "iit/11_00000390/box2",
+      "iit/40_00000356/box0",
+      "iit/ILSVRC2014_train_00014961/box0",
+      "iit/img24_00000085/box1",
+      "iit/img8_00000140/box0",
+      "iit/n04039381_3824/box0"
+    ],
+    "iit_aff_val": [
+      "iit/04_00000359/box0",
+      "iit/05_00000145/box0",
+      "iit/16_00000367/box1",
+      "iit/ILSVRC2014_train_00029824/box0",
+      "iit/ILSVRC2014_train_00040653/box0",
+      "iit/img21_00000040/box3",
+      "iit/img6_00000126/box1",
+      "iit/n04039381_2360/box0"
+    ],
+    "iit_aff_test": [
+      "iit/02_00000110/box0",
+      "iit/08_00000260/box1",
+      "iit/12_00000368/box0",
+      "iit/ILSVRC2014_train_00006112/box0",
+      "iit/ILSVRC2014_train_00021899/box0",
+      "iit/img23_00000122/box2",
+      "iit/img8_00000133/box3",
+      "iit/n04039381_15131/box0"
+    ],
+    "umd_category_train": [
+      "umd/bowl_01/00000187",
+      "umd/bowl_04/00000001",
+      "umd/bowl_06/00000148",
+      "umd/knife_12/00000124",
+      "umd/ladle_03/00000211",
+      "umd/mug_17/00000178",
+      "umd/scissors_05/00000007",
+      "umd/spoon_07/00000244"
+    ],
+    "umd_category_val": [
+      "umd/bowl_08/00000055",
+      "umd/bowl_08/00000133",
+      "umd/bowl_08/00000241",
+      "umd/knife_03/00000025",
+      "umd/knife_03/00000151",
+      "umd/mallet_02/00000256",
+      "umd/saw_01/00000124",
+      "umd/trowel_02/00000016"
+    ],
+    "umd_category_test": [
+      "umd/bowl_03/00000232",
+      "umd/bowl_07/00000115",
+      "umd/bowl_10/00000031",
+      "umd/knife_09/00000238",
+      "umd/knife_11/00000274",
+      "umd/mug_11/00000031",
+      "umd/scissors_02/00000184",
+      "umd/spoon_10/00000223"
+    ],
+    "umd_novel_train": [
+      "umd/bowl_02/00000070",
+      "umd/bowl_04/00000046",
+      "umd/bowl_07/00000016",
+      "umd/knife_08/00000163",
+      "umd/knife_11/00000043",
+      "umd/mug_10/00000139",
+      "umd/mug_19/00000220",
+      "umd/spoon_08/00000142"
+    ],
+    "umd_novel_val": [
+      "umd/bowl_09/00000034",
+      "umd/bowl_09/00000088",
+      "umd/bowl_09/00000163",
+      "umd/hammer_03/00000280",
+      "umd/knife_07/00000082",
+      "umd/mug_07/00000028",
+      "umd/scissors_01/00000037",
+      "umd/spoon_01/00000223"
+    ],
+    "umd_novel_test": [
+      "umd/cup_01/00000130",
+      "umd/cup_02/00000070",
+      "umd/cup_03/00000079",
+      "umd/ladle_03/00000010",
+      "umd/ladle_04/00000076",
+      "umd/saw_02/00000244",
+      "umd/shears_01/00000034",
+      "umd/trowel_01/00000055"
+    ]
+  },
+  "git_commit": "0a726213561a3c64e107391d26c3aa48a5a41ae2",
+  "platform": "macOS-26.5.2-arm64-arm-64bit"
+}

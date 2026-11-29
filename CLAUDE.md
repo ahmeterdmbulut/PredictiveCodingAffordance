@@ -53,6 +53,12 @@ the code needs (margin, seeds, split files) go to configs/.
   test. Reason: neighbouring near-identical frames of one session are spread
   over the official train/val/test. Report ImageNet photos and lab frames
   separately (also covers ImageNet images the backbone may have seen).
+- IIT-AFF test session leak (accepted, measured 2026-11-29 from the split file,
+  before any model results): all 77 lab sessions also appear in test. Lab test
+  crops are therefore also reported by session origin: train sessions (1,493
+  crops) vs val sessions (495 crops, 181 images; not used for decoder training,
+  but used for calibration, so "not trained on", not "unseen"). Aggregate only,
+  no per-class breakdown (tvm: 10 crops).
 - UMD: only gt_type == "manual" frames (9,632 tools, 290 clutter; not "every
   3rd frame" everywhere). label.mat only (label_rank unused). -1 (clutter) =
   ignore. category_split side 1 = train (assumption); UMD val = 1 tool per

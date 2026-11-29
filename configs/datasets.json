@@ -1,0 +1,9 @@
+{
+  "note": "Data decisions frozen 2026-11-29 (CLAUDE.md 'Data decisions', notebooks/01_data_inspection.ipynb section G). Do not tune.",
+  "image_size": 224,
+  "margin": 0.10,
+  "ignore_index": 255,
+  "max_outside_share": 0.25,
+  "iit_val_lab_fraction": 0.28,
+  "split_seed": 0
+}

@@ -1,0 +1,6 @@
+{
+  "iit_aff": "data/IIT_Affordances_2017",
+  "umd_tools": "data/part-affordance-dataset",
+  "umd_clutter": "data/part-affordance-clutter",
+  "cache": "cache"
+}
