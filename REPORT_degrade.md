@@ -201,7 +201,8 @@ numbers only show that the pipeline runs; they are not a result and must not be 
 - Equality: the 0.1 % argmax limit is read as pooled over (seed, t >= 1, crop).
 
 ## 7. Open items
-- Notebook section with the figures and the effect of the degradations (next task).
+- Done: `notebooks/04_degradations.ipynb` (val, t = 0, descriptive) with `scripts/analyze_degradations.py`
+  -> `results/degrade_effects_iit_aff_20261130-073924/`, `results/degrade_effects_umd_category_20261130-074550/`.
 - The full test suite (GPU tests) was not re-run; the CPU subset passes.
 
 ## How to check by hand (Windows, repo root, `PY = /c/Users/aebul/anaconda3/envs/pcaff/python.exe`)
@@ -227,4 +228,4 @@ Changed: `CLAUDE.md`, `src/datasets.py`, `src/degrade.py`, `src/evaluate.py`, `s
 `tests/test_datasets.py`, `tests/test_degrade.py`.
 New: `src/calibration.py`, `scripts/calibrate_degradations.py`, `scripts/plot_degradations.py`,
 `scripts/compare_eval_counts.py`, `tests/test_calibration.py`, `REPORT_degrade.md`, `configs/degradations.json`.
-The notebook section with the figures (plan item) is not written yet; the PNGs are in the folders above.
+Notebook: `notebooks/04_degradations.ipynb`, numbers from `scripts/analyze_degradations.py`.

@@ -1,0 +1,109 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_iit_aff_20261129-154404",
+    "device": null,
+    "batch_size": 16,
+    "num_workers": 4,
+    "n_crops": null,
+    "n_figure": 3,
+    "seed": 0,
+    "decoder_seed_index": 0,
+    "out_root": "results"
+  },
+  "dataset": "iit_aff",
+  "split": "val",
+  "n_crops": 2805,
+  "t": 0,
+  "features": "plain VGG16 (== PVGG16 t = 0)",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": [
+    {
+      "kind": "none",
+      "severity": 0,
+      "param": 0.0
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 1,
+      "param": 0.29
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 2,
+      "param": 0.55
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 3,
+      "param": 0.79
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 4,
+      "param": 1.21
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 1,
+      "param": 1.97
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 2,
+      "param": 3.03
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 3,
+      "param": 4.08
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 4,
+      "param": 5.57
+    },
+    {
+      "kind": "occlusion",
+      "severity": 1,
+      "param": 0.05
+    },
+    {
+      "kind": "occlusion",
+      "severity": 2,
+      "param": 0.1
+    },
+    {
+      "kind": "occlusion",
+      "severity": 3,
+      "param": 0.15
+    },
+    {
+      "kind": "occlusion",
+      "severity": 4,
+      "param": 0.25
+    }
+  ],
+  "degradation_config": "configs/degradations.json",
+  "figure_rows": [
+    21,
+    52,
+    97,
+    2066,
+    2256,
+    2577
+  ],
+  "figure_ids": [
+    "iit/04_00000122/box1",
+    "iit/04_00000371/box0",
+    "iit/04_00000659/box1",
+    "iit/n03624134_11289/box0",
+    "iit/n03797390_2278/box0",
+    "iit/n04263257_8119/box0"
+  ],
+  "git_commit": "8ec1e8ca9ccff8a5472f601632e2f87b4fb4a713",
+  "torch": "2.14.1+cu130"
+}
