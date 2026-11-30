@@ -1,0 +1,24 @@
+{
+  "status": "DIAGNOSTIC grid (not the frozen one): not a proposal",
+  "dataset": "umd",
+  "split_kind": "category",
+  "train_run": "results/train_decoder_umd_category_20261129-220301",
+  "n_crops": 1100,
+  "clean_top1": 0.5781818181818182,
+  "drops": [
+    0.1,
+    0.25,
+    0.4,
+    0.6
+  ],
+  "target_top1": [
+    0.5203636363636365,
+    0.4336363636363637,
+    0.34690909090909094,
+    0.2312727272727273
+  ],
+  "severities": {},
+  "kind_status": {
+    "gaussian_noise": "STOP: target 0.3469 not reached (min acc 0.4173 at param 0.1)"
+  }
+}

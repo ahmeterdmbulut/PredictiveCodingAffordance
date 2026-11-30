@@ -1,0 +1,44 @@
+{
+  "dataset": "umd",
+  "split": "val",
+  "split_kind": "category",
+  "seed": 0,
+  "rows": [
+    45,
+    296,
+    338,
+    560,
+    698,
+    931
+  ],
+  "ids": [
+    "umd/bowl_08/00000136",
+    "umd/knife_03/00000028",
+    "umd/knife_03/00000154",
+    "umd/mallet_02/00000259",
+    "umd/saw_01/00000130",
+    "umd/trowel_02/00000022"
+  ],
+  "params": {
+    "gaussian_noise": [
+      0.25,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "gaussian_blur": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "occlusion": [
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "params_source": "preview (not calibrated)",
+  "git_commit": "6af558cad99d0ce6a997650f83679769f1c8f8c9"
+}

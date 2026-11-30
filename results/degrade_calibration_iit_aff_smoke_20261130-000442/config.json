@@ -1,0 +1,59 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_iit_aff_20261129-154404",
+    "kinds": [
+      "gaussian_noise",
+      "gaussian_blur",
+      "occlusion"
+    ],
+    "device": "cuda",
+    "batch_size": 16,
+    "num_workers": 4,
+    "n_crops": 64,
+    "log_every": 1,
+    "tag": "smoke",
+    "out_root": "results"
+  },
+  "dataset": "iit_aff",
+  "split": "val",
+  "n_crops": 64,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "model": "plain VGG16 features (= PVGG16 t = 0) + trained heads",
+  "grids": {
+    "gaussian_noise": [
+      0.0,
+      2.0,
+      0.05
+    ],
+    "gaussian_blur": [
+      0.0,
+      16.0,
+      0.5
+    ],
+    "occlusion": [
+      0.0,
+      0.9,
+      0.05
+    ]
+  },
+  "n_points": 91,
+  "drops": [
+    0.1,
+    0.25,
+    0.4,
+    0.6
+  ],
+  "rise_tol_pp": 1.0,
+  "content_valid_mismatch_pixels": 0,
+  "clean_check": {},
+  "seconds": 74.32164189999457,
+  "git_commit": "6af558cad99d0ce6a997650f83679769f1c8f8c9",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "gpu_max_allocated_gb": 1.36128
+}

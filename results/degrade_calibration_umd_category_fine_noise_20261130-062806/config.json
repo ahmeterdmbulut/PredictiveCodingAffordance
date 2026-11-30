@@ -1,0 +1,69 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_umd_category_20261129-220301",
+    "kinds": [
+      "gaussian_noise"
+    ],
+    "device": null,
+    "batch_size": 16,
+    "num_workers": 4,
+    "n_crops": null,
+    "log_every": 10,
+    "grid": [
+      0.0,
+      0.1,
+      0.005
+    ],
+    "tag": "fine_noise",
+    "out_root": "results"
+  },
+  "dataset": "umd",
+  "split_kind": "category",
+  "split": "val",
+  "n_crops": 1100,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "model": "plain VGG16 features (= PVGG16 t = 0) + trained heads",
+  "grids": {
+    "gaussian_noise": [
+      0.0,
+      0.1,
+      0.005
+    ]
+  },
+  "n_points": 21,
+  "drops": [
+    0.1,
+    0.25,
+    0.4,
+    0.6
+  ],
+  "rise_tol_pp": 1.0,
+  "content_valid_mismatch_pixels": 0,
+  "clean_check": {
+    "0": {
+      "top1": 0.5681818181818182,
+      "train_val_top1": 0.5681818181818182,
+      "same_correct_crops": true
+    },
+    "1": {
+      "top1": 0.5845454545454546,
+      "train_val_top1": 0.5845454545454546,
+      "same_correct_crops": true
+    },
+    "2": {
+      "top1": 0.5818181818181818,
+      "train_val_top1": 0.5818181818181818,
+      "same_correct_crops": true
+    }
+  },
+  "seconds": 222.04244889994152,
+  "git_commit": "6af558cad99d0ce6a997650f83679769f1c8f8c9",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "gpu_max_allocated_gb": 1.344675328
+}

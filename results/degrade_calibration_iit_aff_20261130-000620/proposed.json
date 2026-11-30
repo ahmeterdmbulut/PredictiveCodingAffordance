@@ -1,0 +1,44 @@
+{
+  "status": "PROPOSED, not approved: do not copy to configs/degradations.json without the user's go-ahead",
+  "dataset": "iit_aff",
+  "train_run": "results/train_decoder_iit_aff_20261129-154404",
+  "n_crops": 2805,
+  "clean_top1": 0.8741532976827094,
+  "drops": [
+    0.1,
+    0.25,
+    0.4,
+    0.6
+  ],
+  "target_top1": [
+    0.7867379679144385,
+    0.6556149732620321,
+    0.5244919786096256,
+    0.3496613190730838
+  ],
+  "severities": {
+    "gaussian_noise": [
+      0.29,
+      0.55,
+      0.79,
+      1.21
+    ],
+    "gaussian_blur": [
+      1.97,
+      3.03,
+      4.08,
+      5.57
+    ],
+    "occlusion": [
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ]
+  },
+  "kind_status": {
+    "gaussian_noise": "ok",
+    "gaussian_blur": "ok (1 rise(s) <= 1.0 pp, reported)",
+    "occlusion": "ok (1 rise(s) <= 1.0 pp, reported)"
+  }
+}

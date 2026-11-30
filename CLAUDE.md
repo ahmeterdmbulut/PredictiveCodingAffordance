@@ -37,6 +37,54 @@ improvement in object-category recognition on the same images?
 - Degradations (TEST images only): gaussian_noise, gaussian_blur, occlusion;
   4 severities + clean, calibrated on validation so category accuracy drops
   roughly 10/25/40/60 % of its clean value.
+## Degradation decisions (approved 2026-11-29, before any degraded result)
+Calibrated values: configs/degradations.json (FROZEN, approved by the user
+2026-11-30; REPORT_degrade.md). Code: src/degrade.py, src/calibration.py.
+- Severities s1..s4 (val, t = 0): IIT-AFF noise sigma 0.29, 0.55, 0.79, 1.21;
+  blur 1.97, 3.03, 4.08, 5.57 px; occlusion p 0.05, 0.10, 0.15, 0.25.
+  UMD (category and novel) noise 0.04, 0.08, 0.14, 0.27; blur 1.37, 1.82,
+  2.41, 8.88 px; occlusion 0.07, 0.11, 0.15, 0.21.
+- Where: on the normalized 224 tensor, only on `content` pixels (every
+  non-padding pixel; `valid` also excludes ignore pixels, so it is not used
+  here). Padding stays 0 (ImageNet mean). Metrics still use `valid`.
+- gaussian_noise: Gate 1 convention, N(0, sigma) after Normalize, no clamp,
+  per-crop CPU generator seeded from uid (seed 0), same eps for every sigma.
+- gaussian_blur: sigma in pixels at 224, kernel 2*ceil(3 sigma)+1, separable,
+  masked (normalized) blur blur(x*c) / blur(c) with c = content, then pad = 0
+  (no grey bleeding in from the padding). Deterministic.
+- occlusion: grey (0 after Normalize) 28 x 28 px squares (224/8, one pc4
+  cell); patch centre uniform inside content, occluder = patch AND content;
+  order seeded from uid (seed 1), patches drawn until content is fully
+  covered. Severity = covered content fraction p: first n patches whose
+  coverage >= p, so severities are nested. Actual coverage is logged. The fill
+  equals the padding colour on purpose ("no information").
+- Occluded pixels: target unchanged, occluded pixels stay in the metrics
+  (pattern completion); diagnostic counts split into occluded / visible pixels
+  (valid & occ, valid & ~occ).
+- Calibration: t = 0 (plain VGG16 = PVGG16 t = 0), mean category top-1 over
+  the 3 seeds, full val, per dataset (IIT-AFF val; UMD category val). UMD novel
+  uses UMD category's severities. Grids: noise sigma 0..2.0 step 0.05, blur
+  sigma 0..16 px step 0.5, occlusion p 0..0.9 step 0.05. Target top-1 =
+  clean * (1 - d), d = 0.10/0.25/0.40/0.60; linear interpolation between grid
+  points, first crossing, 2 decimals. Stop (no silent boundary value) if a
+  target is not reached or top-1 rises by > 1 pp after an earlier grid point
+  (smaller rises are reported). Affordance mIoU (seed mean, t = 0) is logged at
+  every grid point, descriptive only.
+- UMD noise s1-s2 (decided 2026-11-30, after the coarse calibration: top-1
+  already fell 57.8 -> 45.4 % at the first grid point sigma 0.05): taken from
+  a fine grid sigma 0..0.10 step 0.005, same val, t = 0, same rule; s3-s4 stay
+  from the 0.05 grid. UMD blur s4 = 8.88 px lies on a plateau (~26 % top-1
+  from 3.5 to 8 px); accepted under the rule, stated in the report.
+- Equality check for code changes on the eval path (revised 2026-11-30;
+  scripts/compare_eval_counts.py): t = 0 counts and category argmax
+  identical; t >= 1 relative count difference <= 1e-3 per seed and t,
+  |mIoU difference| <= 0.01 pp per seed and t, category argmax mismatch
+  <= 0.1 % of all (seed, t >= 1, crop) entries. Reason: the PC steps
+  (autograd backward on CUDA) are not bit-reproducible on the GPU; two runs
+  of unchanged code differ by ~1e-4 relative at t >= 1. No deterministic mode.
+- Recovery-ratio margin: 2 pp absolute (mIoU and top-1 separately); below it
+  the recovery ratio is not reported.
+- Out of scope here: filter baseline, PC ablations, test-split runs.
 ## Data decisions (FROZEN 2026-11-29, from labels only, before any model results)
 Evidence and options: notebooks/01_data_inspection.ipynb, section G. Numbers
 the code needs (margin, seeds, split files) go to configs/.

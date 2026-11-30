@@ -1,0 +1,43 @@
+{
+  "dataset": "iit_aff",
+  "split": "val",
+  "seed": 0,
+  "rows": [
+    114,
+    756,
+    863,
+    1432,
+    1784,
+    2381
+  ],
+  "ids": [
+    "iit/05_00000145/box0",
+    "iit/ILSVRC2014_train_00030260/box0",
+    "iit/ILSVRC2014_train_00040653/box2",
+    "iit/img21_00000043/box0",
+    "iit/img6_00000130/box1",
+    "iit/n04039381_2455/box0"
+  ],
+  "params": {
+    "gaussian_noise": [
+      0.25,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "gaussian_blur": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "occlusion": [
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "params_source": "preview (not calibrated)",
+  "git_commit": "6af558cad99d0ce6a997650f83679769f1c8f8c9"
+}

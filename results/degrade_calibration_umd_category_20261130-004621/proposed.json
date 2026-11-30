@@ -1,0 +1,45 @@
+{
+  "status": "PROPOSED, not approved: do not copy to configs/degradations.json without the user's go-ahead",
+  "dataset": "umd",
+  "split_kind": "category",
+  "train_run": "results/train_decoder_umd_category_20261129-220301",
+  "n_crops": 1100,
+  "clean_top1": 0.5781818181818182,
+  "drops": [
+    0.1,
+    0.25,
+    0.4,
+    0.6
+  ],
+  "target_top1": [
+    0.5203636363636365,
+    0.4336363636363637,
+    0.34690909090909094,
+    0.2312727272727273
+  ],
+  "severities": {
+    "gaussian_noise": [
+      0.02,
+      0.08,
+      0.14,
+      0.27
+    ],
+    "gaussian_blur": [
+      1.37,
+      1.82,
+      2.41,
+      8.88
+    ],
+    "occlusion": [
+      0.07,
+      0.11,
+      0.15,
+      0.21
+    ]
+  },
+  "kind_status": {
+    "gaussian_noise": "ok (9 rise(s) <= 1.0 pp, reported)",
+    "gaussian_blur": "ok (3 rise(s) <= 1.0 pp, reported)",
+    "occlusion": "ok (2 rise(s) <= 1.0 pp, reported)"
+  }
+}
