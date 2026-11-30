@@ -1,10 +1,14 @@
-"""Evaluate a trained decoder run with PVGG16 (fixed + PCoderN) at t = 0..T on clean crops.
+"""Evaluate a trained decoder run with PVGG16 (fixed + PCoderN) at t = 0..T on clean or degraded crops.
 
 Usage (repo root):
   python scripts/evaluate_decoder.py --train-run results/train_decoder_iit_aff_<stamp> --split val --device cuda
   python scripts/evaluate_decoder.py --train-run <run> --split val --n-crops 64 --tag smoke
-Writes results/eval_<dataset>_<split>_clean_main[_<tag>]_<timestamp>/ with config.json, counts.npz,
-metrics.json, drift.npz, drift_summary.json, timing.json. The test split needs --allow-test
+  python scripts/evaluate_decoder.py --train-run <run> --split val --degradation occlusion --severity 4       --degradation-config results/degrade_calibration_<...>/proposed.json --n-crops 128 --tag provisional
+Writes results/eval_<dataset>[_<split kind>]_<split>_<condition>_main[_<tag>]_<timestamp>/ (condition =
+clean or <degradation>_s<severity>) with config.json, counts.npz, metrics.json, timing.json and, clean
+only, drift.npz, drift_summary.json. Severity values come from configs/degradations.json (frozen,
+user-approved); any other --degradation-config (e.g. a calibration's proposed.json) marks the run
+provisional and is refused on the test split. The test split needs --allow-test
 (only after Gate 2, with the user's go-ahead). On the full val split, t = 0 counts are compared
 with the plain-VGG16 val counts saved by training (t = 0 consistency check).
 """
@@ -27,11 +31,15 @@ from torch.utils.data import Subset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.datasets import build_dataset  # noqa: E402
+from src.degrade import KINDS, degrade  # noqa: E402
 from src.evaluate import load_heads, run_condition  # noqa: E402
 from src.gate1 import drift_summary  # noqa: E402
 from src.load_predify import DEFAULT_C_SQRT_PATH, HP_SETS, build_pvgg16, c_sqrt_values, get_device  # noqa: E402
 from src.metrics import iou_f1, nanmean_last, segmentation_scores, top1_correct  # noqa: E402
 from src.train_decoder import make_loader  # noqa: E402
+
+
+FROZEN_DEGRADATIONS = ROOT / "configs" / "degradations.json"
 
 
 def parse_args() -> argparse.Namespace:
@@ -46,11 +54,27 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--no-fbw", action="store_true", help="skip weighted F-beta (CPU-heavy; speed tests)")
     p.add_argument("--log-every", type=int, default=10, help="progress line every N batches (0 = off)")
+    p.add_argument("--degradation", choices=["none", *KINDS], default="none")
+    p.add_argument("--severity", type=int, choices=[1, 2, 3, 4], default=None)
+    p.add_argument("--degradation-config", type=Path, default=FROZEN_DEGRADATIONS)
     p.add_argument("--tag", default="")
     p.add_argument("--weights-dir", type=Path, default=ROOT / "weights/predify/weights_pvgg16_imagenet")
     p.add_argument("--external-dir", type=Path, default=ROOT / "external")
     p.add_argument("--out-root", type=Path, default=ROOT / "results")
     return p.parse_args()
+
+
+def severity_value(path: Path, dataset: str, kind: str, severity: int) -> float:
+    """Parameter of one severity: a calibration proposed.json ({"dataset", "severities"}) or the frozen
+    configs/degradations.json ({dataset: {"severities": {kind: [s1..s4]}}}; UMD novel uses "umd")."""
+    data = json.loads(path.read_text())
+    if "severities" in data:
+        assert data["dataset"] == dataset, (path, data["dataset"], dataset)
+        values = data["severities"][kind]
+    else:
+        values = data[dataset]["severities"][kind]
+    assert len(values) == 4, values
+    return float(values[severity - 1])
 
 
 def miou_curve(counts: np.ndarray) -> np.ndarray:
@@ -89,6 +113,11 @@ def summarize(rec, names: tuple[str, ...], seeds: list[int]) -> dict:
     m["per_class_t0"] = {str(seed): segmentation_scores(rec.counts[s, 0], names) for s, seed in enumerate(seeds)}
     T = rec.counts.shape[1] - 1
     m[f"per_class_t{T}"] = {str(seed): segmentation_scores(rec.counts[s, T], names) for s, seed in enumerate(seeds)}
+    if rec.counts_occluded is not None:                                 # occlusion: occluded vs visible pixels
+        m["miou_occluded"] = miou_curve(rec.counts_occluded).tolist()
+        m["miou_visible"] = miou_curve(rec.counts_visible).tolist()
+        m["occluded_share"] = {"mean": float(rec.occluded_share.mean()), "min": float(rec.occluded_share.min()),
+                               "max": float(rec.occluded_share.max())}
     if rec.cat_logits is not None:
         m["top1"] = top1_correct(rec.cat_logits, rec.category).mean(axis=-1).tolist()   # [S][T+1]
     if rec.fbw is not None:                                           # [S, n_ts, N, K]
@@ -113,6 +142,13 @@ def main() -> None:
     args = parse_args()
     if args.split == "test" and not args.allow_test:
         sys.exit("The test split needs --allow-test (only after Gate 2, with the user's go-ahead).")
+    degraded = args.degradation != "none"
+    if degraded and args.severity is None:
+        sys.exit("--degradation needs --severity 1..4")
+    cfg_path = args.degradation_config if args.degradation_config.is_absolute() else ROOT / args.degradation_config
+    provisional = degraded and cfg_path.resolve() != FROZEN_DEGRADATIONS.resolve()
+    if args.split == "test" and provisional:
+        sys.exit("The test split only runs with the frozen configs/degradations.json.")
     train_dir = args.train_run if args.train_run.is_absolute() else ROOT / args.train_run
     tcfg = json.loads((train_dir / "config.json").read_text())
     dcfg = tcfg["decoder_config"]
@@ -129,19 +165,28 @@ def main() -> None:
     net = build_pvgg16(weights_dir=args.weights_dir, external_dir=args.external_dir,
                        pcoder_type="PCoderN", hp_set="fixed", device=device)
     heads = load_heads(train_dir, tcfg, device)
+    param = severity_value(cfg_path, targs["dataset"], args.degradation, args.severity) if degraded else None
+
+    def degrade_fn(x: torch.Tensor, batch: dict) -> tuple[torch.Tensor, torch.Tensor | None]:
+        return degrade(x, batch["content"].to(device), batch["uid"].tolist(), args.degradation, param)
 
     fbw_ts = () if args.no_fbw else (0, T)
     kind = f"_{targs['split_kind']}" if targs["dataset"] == "umd" else ""      # UMD category / novel
-    name = f"eval_{targs['dataset']}{kind}_{args.split}_clean_main" + (f"_{args.tag}" if args.tag else "")
+    condition = f"{args.degradation}_s{args.severity}" if degraded else "clean"
+    name = f"eval_{targs['dataset']}{kind}_{args.split}_{condition}_main" + (f"_{args.tag}" if args.tag else "")
     out = args.out_root / f"{name}_{datetime.now():%Y%m%d-%H%M%S}"
     out.mkdir(parents=True, exist_ok=False)
     config = {"args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
               | {"out_root": "results", "train_run": train_dir.relative_to(ROOT).as_posix()},
-              "T": T, "n_crops": len(sub), "condition": "clean", "pc_variant": "main (fixed + PCoderN)",
+              "T": T, "n_crops": len(sub), "condition": condition, "pc_variant": "main (fixed + PCoderN)",
+              "degradation": {"kind": args.degradation, "severity": args.severity, "param": param,
+                              "config": cfg_path.relative_to(ROOT).as_posix() if degraded else None,
+                              "provisional": provisional},
               "hp_values": HP_SETS["fixed"], "c_sqrt": c_sqrt_values(net),
               "c_sqrt_file": DEFAULT_C_SQRT_PATH.relative_to(ROOT).as_posix(),
               "threshold_logit": dcfg["threshold_logit"], "fbw_ts": list(fbw_ts), "pid": os.getpid(), "readout_chunk": dcfg["eval"]["readout_chunk"],
-              "drift": f"||rep(t) - rep(0)|| / ||rep(0)|| (full map) on every {dcfg['eval']['drift_stride']}-th crop",
+              "drift": (f"||rep(t) - rep(0)|| / ||rep(0)|| (full map) on every {dcfg['eval']['drift_stride']}-th crop"
+                        if not degraded else None),
               "torch": torch.__version__, "platform": platform.platform(),
               "cuda_device": torch.cuda.get_device_name() if device.type == "cuda" else None}
     (out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
@@ -151,12 +196,14 @@ def main() -> None:
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
     rec = run_condition(net, heads, loader, T, device, dcfg["threshold_logit"],
-                        dcfg["eval"]["readout_chunk"], dcfg["eval"]["drift_stride"], fbw_ts=fbw_ts,
-                        log_every=args.log_every)
+                        dcfg["eval"]["readout_chunk"], None if degraded else dcfg["eval"]["drift_stride"],
+                        fbw_ts=fbw_ts, log_every=args.log_every, degrade_fn=degrade_fn if degraded else None)
     arrays = {k: v for k, v in asdict(rec).items() if isinstance(v, np.ndarray)}
     np.savez_compressed(out / "counts.npz", **{k: v for k, v in arrays.items() if not k.startswith("drift")})
     metrics = summarize(rec, ds.affordance_names, heads.seeds)
-    if args.split == "val" and len(sub) == tcfg["n_val"]:      # same crops as the training-time val pass
+    if provisional:
+        metrics["provisional"] = "severity from an unapproved calibration proposal"
+    if args.split == "val" and len(sub) == tcfg["n_val"] and not degraded:      # same crops as the training-time val pass
         metrics["t0_consistency"] = t0_consistency(train_dir, rec.counts, rec.cat_logits, heads.seeds)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     if rec.drift is not None:

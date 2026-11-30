@@ -8,6 +8,7 @@ be recomputed later from counts.npz without the model.
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -76,13 +77,24 @@ class EvalRecords:
     fbw: np.ndarray | None          # [S, len(fbw_ts), N, K] weighted F-beta (NaN: class absent)
     fbw_ts: np.ndarray | None       # timesteps of fbw
     seconds: float
+    counts_occluded: np.ndarray | None = None   # [S, T+1, N, K, 3] counts on valid & occluded pixels (occlusion only)
+    counts_visible: np.ndarray | None = None    # [S, T+1, N, K, 3] counts on valid & not occluded pixels
+    occluded_share: np.ndarray | None = None    # [N] occluded share of content pixels
+
+
+# (x [B, 3, S, S] on device, batch dict) -> (degraded x, occluded [B, S, S] bool or None)
+DegradeFn = Callable[[torch.Tensor, dict], tuple[torch.Tensor, "torch.Tensor | None"]]
 
 
 @torch.no_grad()
 def run_condition(net: nn.Module, heads: Heads, loader: DataLoader, T: int, device: torch.device,
                   threshold_logit: float = 0.0, chunk: int = 4, drift_stride: int | None = 10,
-                  fbw_ts: tuple[int, ...] = (), log_every: int = 0) -> EvalRecords:
-    """One PVGG16 pass t = 0..T over `loader` (clean images), every seed read out from the same reps.
+                  fbw_ts: tuple[int, ...] = (), log_every: int = 0,
+                  degrade_fn: DegradeFn | None = None) -> EvalRecords:
+    """One PVGG16 pass t = 0..T over `loader`, every seed read out from the same reps.
+
+    degrade_fn: applied to each batch on the device before the backbone (None = clean). Targets and
+    valid stay unchanged; if it returns an occlusion mask, counts are also split into occluded / visible.
 
     fbw_ts: timesteps at which the weighted F-beta (CPU, ~12 ms per map) is also computed.
     log_every: print a progress line every this many batches (0 = silent)."""
@@ -96,12 +108,21 @@ def run_condition(net: nn.Module, heads: Heads, loader: DataLoader, T: int, devi
     om, cats, gt_px, val_px = np.zeros((n, K, 3), np.int32), np.zeros(n, np.int64), np.zeros((n, K), np.int64), np.zeros(n, np.int64)
     ids, groups, drift_batches, drift_rows = [], [], [], []
     fbw = np.full((S, len(fbw_ts), n, K), np.nan, np.float32) if fbw_ts else None
+    counts_occ = counts_vis = occ_share = None
     row, start = 0, time.perf_counter()
     first: tuple[float, int] | None = None                                  # (seconds, crops) after batch 1
     for i_batch, batch in enumerate(loader, start=1):
         x, target, valid = batch["image"].to(device), batch["target"].to(device), batch["valid"].to(device)
         b = len(x)
         rows = slice(row, row + b)
+        occ = None
+        if degrade_fn is not None:
+            x, occ = degrade_fn(x, batch)                                     # [B, 3, S, S], [B, S, S] | None
+        if occ is not None and counts_occ is None:
+            counts_occ, counts_vis, occ_share = np.zeros_like(counts), np.zeros_like(counts), np.zeros(n)
+        if occ is not None:
+            content = batch["content"].to(device)
+            occ_share[rows] = ((occ & content).sum(dim=(1, 2)) / content.sum(dim=(1, 2))).cpu().numpy()
         sil = silhouette(target, valid)                                       # [B, S, S]
         om[rows] = object_mask_counts(target, valid).cpu().numpy()
         cats[rows] = batch["category"].numpy()
@@ -122,6 +143,10 @@ def run_condition(net: nn.Module, heads: Heads, loader: DataLoader, T: int, devi
                     counts[s, t, r_out] = pixel_counts(logits, target[c], valid[c], threshold_logit).cpu().numpy()
                     counts_sil[s, t, r_out] = pixel_counts(logits, target[c], valid[c], threshold_logit,
                                                            region=sil[c]).cpu().numpy()
+                    if occ is not None:
+                        v = valid[c]
+                        counts_occ[s, t, r_out] = pixel_counts(logits, target[c], v & occ[c], threshold_logit).cpu().numpy()
+                        counts_vis[s, t, r_out] = pixel_counts(logits, target[c], v & ~occ[c], threshold_logit).cpu().numpy()
                     if heads.categories:
                         cat_logits[s, t, r_out] = heads.categories[s](z, w).cpu().numpy()
                     if t in fbw_ts:
@@ -149,4 +174,5 @@ def run_condition(net: nn.Module, heads: Heads, loader: DataLoader, T: int, devi
     assert drift is None or drift.shape[2] == N_PCODERS
     return EvalRecords(counts, counts_sil, cat_logits, om, cats, gt_px, val_px, np.array(ids), np.array(groups),
                        drift, np.array(drift_rows, np.int64) if drift_rows else None, fbw,
-                       np.array(fbw_ts, np.int64) if fbw_ts else None, time.perf_counter() - start)
+                       np.array(fbw_ts, np.int64) if fbw_ts else None, time.perf_counter() - start,
+                       counts_occ, counts_vis, occ_share)
