@@ -137,6 +137,17 @@ def crop_resize_pad(img: Image.Image, label: np.ndarray, box: Box, size: int,
     return image, lab, lab != ignore
 
 
+def content_mask(box: Box, size: int) -> torch.Tensor:
+    """(size, size) bool: True on the resized crop, False on padding (same geometry as crop_resize_pad).
+
+    Unlike `valid`, ignore pixels inside the crop are content (real image pixels)."""
+    x0, y0, x1, y1 = box
+    new_w, new_h, left, top = fit_geometry(x1 - x0 + 1, y1 - y0 + 1, size)
+    out = torch.zeros(size, size, dtype=torch.bool)
+    out[top:top + new_h, left:left + new_w] = True
+    return out
+
+
 def crop_resize_pad_map(m: np.ndarray, box: Box, size: int, fill: int) -> torch.Tensor:
     """Same geometry as crop_resize_pad for an (H, W) uint8 map (labels, ranks): nearest, pad = fill.
 
@@ -196,6 +207,7 @@ class AffordanceDataset(Dataset):
       image    (3, S, S) float32  normalized, pad = 0
       target   (K, S, S) float32  {0, 1}, channel k-1 = affordance id k (background excluded)
       valid    (S, S)    bool     False on padding and ignore pixels
+      content  (S, S)    bool     False on padding only (degradations act here, CLAUDE.md)
       category int              object class id (index into category_names)
       uid      int              unique within the dataset, stable (< degrade.SEED_STRIDE)
       id       str              "iit/<stem>/box<i>" or "umd/<tool>/<frame:08d>"
@@ -238,6 +250,7 @@ class AffordanceDataset(Dataset):
             "image": image,                                                          # (3, S, S)
             "target": to_multilabel(lab, self.num_affordances, self.ignore),         # (K, S, S)
             "valid": valid,                                                          # (S, S)
+            "content": content_mask(box, self.size),                                 # (S, S)
             "category": int(record["category"]),
             "uid": int(record["uid"]),
             "id": self.ids[index],

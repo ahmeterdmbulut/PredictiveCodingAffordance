@@ -7,7 +7,7 @@ import torch
 from PIL import Image
 
 from src.datasets import (
-    IIT_SPLIT_PATH, UMD_SPLIT_PATH, IITAffDataset, UMDDataset, build_dataset, check_class_coverage, crop_resize_pad, expand_box, fit_geometry,
+    IIT_SPLIT_PATH, UMD_SPLIT_PATH, IITAffDataset, UMDDataset, build_dataset, check_class_coverage, content_mask, crop_resize_pad, expand_box, fit_geometry,
     iit_group, iit_session, load_data_config, load_paths, mask_bbox, split_lab_sessions, to_multilabel,
 )
 from src.load_predify import ROOT
@@ -112,6 +112,7 @@ def test_crop_resize_pad_keeps_mask_aligned() -> None:
     assert torch.equal(valid, ~pad)
     assert (image[:, pad] == 0).all()                             # pad exactly 0 after Normalize
     assert (out[pad] == 255).all()
+    assert torch.equal(content_mask((10, 5, 49, 24), 224), ~pad)  # no ignore pixels here -> content == valid
 
 
 # ---------- targets ----------
@@ -203,6 +204,7 @@ def test_real_sample_shapes_and_ranges(datasets: dict, kw: dict, sample_id: str)
     assert not s["target"][:, ~s["valid"]].any()               # no target on pad / ignore
     assert (s["image"][:, ~s["valid"]] == 0).all() or kw["name"] == "umd"   # IIT: ignore only on pad
     assert s["id"] == sample_id and 0 <= s["category"] < len(ds.category_names)
+    assert s["content"].dtype == torch.bool and torch.equal(s["content"], s["valid"])  # no ignore inside these crops
     print(f"{sample_id}: category {ds.category_names[s['category']]}, valid {s['valid'].float().mean():.2f}, "
           f"affordances {[ds.affordance_names[c] for c in range(k) if s['target'][c].any()]}")
 
