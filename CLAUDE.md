@@ -85,6 +85,90 @@ Calibrated values: configs/degradations.json (FROZEN, approved by the user
 - Recovery-ratio margin: 2 pp absolute (mIoU and top-1 separately); below it
   the recovery ratio is not reported.
 - Out of scope here: filter baseline, PC ablations, test-split runs.
+## Main experiment decisions (approved 2026-12-04, before any test-split result)
+Numbers in configs/experiments.json. Nothing may be run on a test split before
+this section is committed. Nothing is chosen on test; these rules do not change
+after results (nor after notebook 05).
+Runs:
+- Test splits: IIT-AFF test (4,279 crops), UMD category test (4,678), UMD novel
+  test (2,661). t = 0..10. Every pass reads out all 3 decoder seeds and the
+  category heads from the same reps. Main model (fixed + PCoderN) does NOT run
+  fully on val; only a smoke (first 256 val crops).
+- main: clean + 3 kinds x s1..s4 (13 conditions), all three test splits;
+  weighted F-beta at t = 0 and 10.
+- Controls, in priority order (cut from the end if time runs out; a job starts
+  only if its estimated end is before 2026-12-10 23:59), each on clean + every
+  kind's s2, all three test splits, F-beta off:
+  1. alpha0: erm1..5 = 0.
+  2. lambda0: fbm1..5 = 0, beta stays 0.8, so the memory term becomes 0.2
+     (upstream update rule, predify/modules/base.py L119, PCoderN L245).
+  3. shuffled: elements of each pmodule weight and bias tensor permuted within
+     that tensor (seed 0).
+  4. random: pmodules re-initialised with PyTorch's default ConvTranspose2d
+     init (seed 0).
+  5. filter (t = 0, plain VGG16 = PVGG16 t = 0): noise -> masked Gaussian blur,
+     sigma 0..3 px step 0.25; blur -> masked unsharp mask x + a (x - blur_s(x)),
+     s in {1, 2, 4} px, a 0..3 step 0.25; only on content, pad = 0. Grid
+     includes "no filter". Chosen on each split's own val (UMD novel: novel
+     val, mIoU only), t = 0, seed mean, per (split, kind, severity), separately
+     for mIoU and top-1; ties -> weakest filter. Noise and blur s1..s4;
+     occlusion n/a. Chosen values go to configs/filters.json and are shown to
+     the user before the test run.
+  6. supervised (optional): pmodules trained with task loss (affordance +
+     category of the frozen seed-0 heads at t = T = 4) on clean train crops.
+     Runs only if 1-5 are done and time is left; else reported as not done
+     (degradations are test-only, so the clean training signal is weak).
+  7. target_fb: pmodules fine-tuned from the ImageNet feedback weights with
+     Predify's reconstruction loss (pmodule_n(rep_n) -> rep_(n-1), pc1 -> input;
+     MSE) on t = 0 reps of clean train crops, one per split, seed 0, best val
+     loss, patience 5; optimizer / lr from the upstream training code (cite
+     file and line). sqrt(C) recomputed with the official procedure
+     (calibrate_c_sqrt: CPU, seed 0, cuDNN off) on 16 seeded train crops of
+     that split, saved to its own file.
+- Controls 1-4 keep the official sqrt(C). t = 0 does not depend on feedback
+  (rep = ff), so every variant's t = 0 counts must equal main's exactly
+  (checked for every run).
+Analysis:
+- Seeds: mIoU from per-crop seed-mean counts (as Gate 2); top-1 = per-crop
+  seed-mean correctness. Seed std reported.
+- Gain = m(10) - m(0) (primary). Best t = argmax over t = 1..10 on test (seed
+  mean): separate row, marked "optimistic".
+- Bootstrap: units and strata from "Metrics"; paired; 10,000 resamples, seed 0,
+  95 % percentile CI; number of units with every CI. mIoU, top-1 and both R
+  use the SAME draws (grouped top-1 bootstrap, with a hand-checkable test).
+- Recovery ratio R = [m(10) - m(0)] / [m(0, clean) - m(0, degraded)] per metric;
+  not reported if the full-split denominator is < 2 pp.
+- R_aff - R_cat: both R computed in every bootstrap resample from the same
+  units; percentile CI of the difference. Not reported unless both
+  denominators are >= 2 pp. Resamples with a denominator <= 0 are excluded and
+  their number reported; if more than 5 % of resamples have an undefined R,
+  that condition's R CI (and R-difference CI) is not reported. UMD novel has
+  no category -> no difference.
+- Outcome labels: main model, whole test split, each degraded condition only
+  (no subgroups, no controls). mIoU gain CI < 0 -> "PC lowers mIoU"; CI
+  contains 0 -> "no gain"; CI > 0 and a denominator < 2 pp -> "gain, ratio
+  comparison not possible"; CI > 0 and R_aff - R_cat CI > 0 ->
+  "affordance-specific"; contains 0 -> "generic robustness"; < 0 ->
+  "affordance gains less than category". UMD novel: CI > 0 -> "gain, no
+  category". "Feedback suppresses detail" is argued only in the text, only if
+  the drift and part-size diagnostics support it. No multiple-comparison
+  correction; the report says so.
+- Breakdowns (descriptive, with CIs, no labels): IIT-AFF imagenet / lab; lab
+  test crops by session origin (train sessions 1,493 / val sessions 495,
+  aggregate only); occlusion occluded (valid & occ) / visible (valid & ~occ);
+  part size.
+- Part size: part share = gt pixels / valid pixels of (crop, affordance);
+  small if below that affordance's median share on the same split's val
+  (definition of scripts/analyze_degradations.py L118-121). TP, FN, and FP of a
+  class present in the crop count to that part's group; FP of a class absent
+  from the crop go to a separate "absent" row (FP pixel count only).
+- Oracle: per test split, clean t = 0 decoder - oracle mIoU with unit-bootstrap
+  CI at the top of the tables. If its lower bound is not > 0, that split's
+  gains are called "affordance-map mIoU", never "part-level". Every condition
+  also shows the oracle line and the gain of the silhouette-restricted decoder
+  (counts_sil). Note that Gate 2 (a) did not hold on UMD val.
+- Per-class IoU / F1 and weighted F-beta: secondary, descriptive.
+
 ## Data decisions (FROZEN 2026-11-29, from labels only, before any model results)
 Evidence and options: notebooks/01_data_inspection.ipynb, section G. Numbers
 the code needs (margin, seeds, split files) go to configs/.

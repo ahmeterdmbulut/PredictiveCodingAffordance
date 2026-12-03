@@ -1,0 +1,48 @@
+{
+  "note": "Main experiment (CLAUDE.md 'Main experiment decisions', approved 2026-12-04 before any test-split result). Do not change after results.",
+  "T": 10,
+  "deadline": "2026-12-10T23:59:00",
+  "splits": {
+    "iit_aff": {"train_run": "results/train_decoder_iit_aff_20261129-154404", "n_test_crops": 4279},
+    "umd_category": {"train_run": "results/train_decoder_umd_category_20261129-220301", "n_test_crops": 4678},
+    "umd_novel": {"train_run": "results/train_decoder_umd_novel_20261129-222447", "n_test_crops": 2661}
+  },
+  "conditions": {
+    "all": [["none", 0],
+            ["gaussian_noise", 1], ["gaussian_noise", 2], ["gaussian_noise", 3], ["gaussian_noise", 4],
+            ["gaussian_blur", 1], ["gaussian_blur", 2], ["gaussian_blur", 3], ["gaussian_blur", 4],
+            ["occlusion", 1], ["occlusion", 2], ["occlusion", 3], ["occlusion", 4]],
+    "controls": [["none", 0], ["gaussian_noise", 2], ["gaussian_blur", 2], ["occlusion", 2]],
+    "filter": [["gaussian_noise", 1], ["gaussian_noise", 2], ["gaussian_noise", 3], ["gaussian_noise", 4],
+               ["gaussian_blur", 1], ["gaussian_blur", 2], ["gaussian_blur", 3], ["gaussian_blur", 4]]
+  },
+  "variants": {
+    "main":       {"conditions": "all",      "fbw_ts": [0, 10], "priority": 0},
+    "alpha0":     {"conditions": "controls", "fbw_ts": [], "priority": 1, "erm": 0.0},
+    "lambda0":    {"conditions": "controls", "fbw_ts": [], "priority": 2, "fbm": 0.0, "note": "beta stays 0.8, memory becomes 0.2"},
+    "shuffled":   {"conditions": "controls", "fbw_ts": [], "priority": 3, "seed": 0, "note": "permute elements within each pmodule weight / bias tensor"},
+    "random":     {"conditions": "controls", "fbw_ts": [], "priority": 4, "seed": 0, "note": "PyTorch default ConvTranspose2d init"},
+    "filter":     {"conditions": "filter",   "fbw_ts": [], "priority": 5, "T": 0, "select_for": ["miou", "top1"]},
+    "supervised": {"conditions": "controls", "fbw_ts": [], "priority": 6, "optional": true, "train_T": 4, "head_seed": 0},
+    "target_fb":  {"conditions": "controls", "fbw_ts": [], "priority": 7, "seed": 0, "init": "imagenet_feedback", "patience": 5,
+                   "c_sqrt": {"n_crops": 16, "seed": 0, "device": "cpu", "cudnn": false}}
+  },
+  "filters": {
+    "gaussian_noise": {"type": "masked_gaussian_blur", "sigma_px": {"start": 0.0, "stop": 3.0, "step": 0.25}},
+    "gaussian_blur": {"type": "masked_unsharp_mask", "sigma_px": [1.0, 2.0, 4.0], "amount": {"start": 0.0, "stop": 3.0, "step": 0.25}},
+    "occlusion": null,
+    "selection": "each split's own val, t = 0, seed mean, argmax per (split, kind, severity, metric); ties -> weakest filter"
+  },
+  "smoke": {"main_val_crops": 256, "main_val_conditions": [["none", 0], ["occlusion", 2]],
+            "control_val_crops": 128, "control_val_conditions": [["gaussian_noise", 2]]},
+  "analysis": {
+    "gain_t": [0, 10],
+    "best_t_range": [1, 10],
+    "n_boot": 10000,
+    "boot_seed": 0,
+    "level": 0.95,
+    "recovery_margin_pp": 2.0,
+    "max_undefined_r_share": 0.05,
+    "multiple_comparison_correction": null
+  }
+}
