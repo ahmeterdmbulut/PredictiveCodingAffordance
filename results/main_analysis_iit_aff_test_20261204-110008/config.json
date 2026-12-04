@@ -1,0 +1,41 @@
+{
+  "args": {
+    "split": "iit_aff",
+    "stage": "test",
+    "glob": "None",
+    "tag": "",
+    "out_root": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\results"
+  },
+  "analysis": {
+    "gain_t": [
+      0,
+      10
+    ],
+    "best_t_range": [
+      1,
+      10
+    ],
+    "n_boot": 10000,
+    "boot_seed": 0,
+    "level": 0.95,
+    "recovery_margin_pp": 2.0,
+    "max_undefined_r_share": 0.05,
+    "multiple_comparison_correction": null
+  },
+  "val_run_for_thresholds": "results/eval_iit_aff_val_clean_main_20261129-171033",
+  "runs": {
+    "clean": "results/eval_iit_aff_test_clean_main_20261204-012454",
+    "gaussian_noise_s1": "results/eval_iit_aff_test_gaussian_noise_s1_main_20261204-015625",
+    "gaussian_noise_s2": "results/eval_iit_aff_test_gaussian_noise_s2_main_20261204-022647",
+    "gaussian_noise_s3": "results/eval_iit_aff_test_gaussian_noise_s3_main_20261204-025714",
+    "gaussian_noise_s4": "results/eval_iit_aff_test_gaussian_noise_s4_main_20261204-032735",
+    "gaussian_blur_s1": "results/eval_iit_aff_test_gaussian_blur_s1_main_20261204-035758",
+    "gaussian_blur_s2": "results/eval_iit_aff_test_gaussian_blur_s2_main_20261204-042810",
+    "gaussian_blur_s3": "results/eval_iit_aff_test_gaussian_blur_s3_main_20261204-075405",
+    "gaussian_blur_s4": "results/eval_iit_aff_test_gaussian_blur_s4_main_20261204-082410",
+    "occlusion_s1": "results/eval_iit_aff_test_occlusion_s1_main_20261204-085408",
+    "occlusion_s2": "results/eval_iit_aff_test_occlusion_s2_main_20261204-092530",
+    "occlusion_s3": "results/eval_iit_aff_test_occlusion_s3_main_20261204-095657",
+    "occlusion_s4": "results/eval_iit_aff_test_occlusion_s4_main_20261204-102821"
+  }
+}

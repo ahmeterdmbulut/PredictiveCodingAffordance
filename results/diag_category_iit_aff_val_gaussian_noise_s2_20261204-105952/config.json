@@ -1,0 +1,29 @@
+{
+  "args": {
+    "train_run": "results\\train_decoder_iit_aff_20261129-154404",
+    "device": "cuda",
+    "T": 10,
+    "degradation": "gaussian_noise",
+    "severity": 2,
+    "pairs_per_batch": 8,
+    "n_crops": null,
+    "num_workers": 4,
+    "tag": "",
+    "weights_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\weights\\predify\\weights_pvgg16_imagenet",
+    "external_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\external",
+    "out_root": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\results"
+  },
+  "train_run": "results/train_decoder_iit_aff_20261129-154404",
+  "split": "val",
+  "n_crops": 2805,
+  "degradation": {
+    "kind": "gaussian_noise",
+    "severity": 2,
+    "param": 0.55
+  },
+  "pc_variant": "main (fixed + PCoderN)",
+  "purpose": "descriptive diagnostic, not part of the main analysis",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

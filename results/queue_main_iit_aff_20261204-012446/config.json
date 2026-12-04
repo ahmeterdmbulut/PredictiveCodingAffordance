@@ -1,0 +1,65 @@
+{
+  "args": {
+    "variant": "main",
+    "split": "iit_aff",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "none",
+      0
+    ],
+    [
+      "gaussian_noise",
+      1
+    ],
+    [
+      "gaussian_noise",
+      2
+    ],
+    [
+      "gaussian_noise",
+      3
+    ],
+    [
+      "gaussian_noise",
+      4
+    ],
+    [
+      "gaussian_blur",
+      1
+    ],
+    [
+      "gaussian_blur",
+      2
+    ],
+    [
+      "gaussian_blur",
+      3
+    ],
+    [
+      "gaussian_blur",
+      4
+    ],
+    [
+      "occlusion",
+      1
+    ],
+    [
+      "occlusion",
+      2
+    ],
+    [
+      "occlusion",
+      3
+    ],
+    [
+      "occlusion",
+      4
+    ]
+  ],
+  "estimate_s_per_job": 1771.6000000000001,
+  "deadline": "2026-12-10T23:59:00"
+}

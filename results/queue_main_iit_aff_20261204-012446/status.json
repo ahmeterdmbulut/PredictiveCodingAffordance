@@ -1,0 +1,51 @@
+[
+  {
+    "condition": "clean",
+    "state": "ok",
+    "seconds": 1890.5563789999578,
+    "folder": "eval_iit_aff_test_clean_main_20261204-012454",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s1",
+    "state": "ok",
+    "seconds": 1823.3534246000927,
+    "folder": "eval_iit_aff_test_gaussian_noise_s1_main_20261204-015625",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "state": "ok",
+    "seconds": 1826.2253457999323,
+    "folder": "eval_iit_aff_test_gaussian_noise_s2_main_20261204-022647",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "state": "ok",
+    "seconds": 1821.2989080999978,
+    "folder": "eval_iit_aff_test_gaussian_noise_s3_main_20261204-025714",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "state": "ok",
+    "seconds": 1822.132892300142,
+    "folder": "eval_iit_aff_test_gaussian_noise_s4_main_20261204-032735",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "state": "ok",
+    "seconds": 1812.587469900027,
+    "folder": "eval_iit_aff_test_gaussian_blur_s1_main_20261204-035758",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "state": "ok",
+    "seconds": 1813.1097099999897,
+    "folder": "eval_iit_aff_test_gaussian_blur_s2_main_20261204-042810",
+    "problems": []
+  }
+]

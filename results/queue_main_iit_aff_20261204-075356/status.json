@@ -1,0 +1,92 @@
+[
+  {
+    "condition": "clean",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_clean_main_20261204-012454"
+  },
+  {
+    "condition": "gaussian_noise_s1",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_gaussian_noise_s1_main_20261204-015625"
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_gaussian_noise_s2_main_20261204-022647"
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_gaussian_noise_s3_main_20261204-025714"
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_gaussian_noise_s4_main_20261204-032735"
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_gaussian_blur_s1_main_20261204-035758"
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "main",
+    "state": "skipped",
+    "folder": "eval_iit_aff_test_gaussian_blur_s2_main_20261204-042810"
+  },
+  {
+    "condition": "gaussian_blur_s3",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1805.6061771000004,
+    "folder": "eval_iit_aff_test_gaussian_blur_s3_main_20261204-075405",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s4",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1798.9048583999993,
+    "folder": "eval_iit_aff_test_gaussian_blur_s4_main_20261204-082410",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s1",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1880.6900391,
+    "folder": "eval_iit_aff_test_occlusion_s1_main_20261204-085408",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s2",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1886.6825313000008,
+    "folder": "eval_iit_aff_test_occlusion_s2_main_20261204-092530",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s3",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1884.0315555999987,
+    "folder": "eval_iit_aff_test_occlusion_s3_main_20261204-095657",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s4",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1879.6805322999971,
+    "folder": "eval_iit_aff_test_occlusion_s4_main_20261204-102821",
+    "problems": []
+  }
+]
