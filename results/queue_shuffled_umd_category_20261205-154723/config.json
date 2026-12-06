@@ -1,0 +1,33 @@
+{
+  "args": {
+    "variant": "shuffled",
+    "split": "umd_category",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "none",
+      0,
+      "shuffled"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "shuffled"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "shuffled"
+    ],
+    [
+      "occlusion",
+      2,
+      "shuffled"
+    ]
+  ],
+  "estimate_s_per_job": 1641.1640000000004,
+  "deadline": "2026-12-10T23:59:00"
+}

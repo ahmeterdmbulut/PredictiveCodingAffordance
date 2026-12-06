@@ -1,0 +1,386 @@
+{
+  "_note": "Filter baseline (control 5). Chosen on each split's val by scripts/select_filters.py (t = 0, seed mean, frozen grid and rule in CLAUDE.md); approved by the user 2026-12-04 before any filter test run. Do not change.",
+  "_sources": {
+    "iit_aff": "results/filter_selection_iit_aff_20261204-123101",
+    "umd_category": "results/filter_selection_umd_category_20261204-135551",
+    "umd_novel": "results/filter_selection_umd_novel_20261204-142909"
+  },
+  "iit_aff": {
+    "gaussian_noise_s1": {
+      "param": 0.29,
+      "miou": {
+        "filter": {
+          "sigma": 0.75
+        },
+        "val_score": 0.4246116037945271,
+        "val_score_no_filter": 0.37247655783140465
+      },
+      "top1": {
+        "filter": {
+          "sigma": 0.75
+        },
+        "val_score": 0.8147355912061794,
+        "val_score_no_filter": 0.7874034462269757
+      }
+    },
+    "gaussian_noise_s2": {
+      "param": 0.55,
+      "miou": {
+        "filter": {
+          "sigma": 1.25
+        },
+        "val_score": 0.33823501836104786,
+        "val_score_no_filter": 0.24471296051978764
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.0
+        },
+        "val_score": 0.7467617349970291,
+        "val_score_no_filter": 0.6551396316102199
+      }
+    },
+    "gaussian_noise_s3": {
+      "param": 0.79,
+      "miou": {
+        "filter": {
+          "sigma": 1.5
+        },
+        "val_score": 0.27490003032477855,
+        "val_score_no_filter": 0.15182280697036643
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.0
+        },
+        "val_score": 0.6866310160427808,
+        "val_score_no_filter": 0.5219251336898395
+      }
+    },
+    "gaussian_noise_s4": {
+      "param": 1.21,
+      "miou": {
+        "filter": {
+          "sigma": 2.25
+        },
+        "val_score": 0.19070624283898147,
+        "val_score_no_filter": 0.05933509477365885
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.25
+        },
+        "val_score": 0.5613784907902555,
+        "val_score_no_filter": 0.348544266191325
+      }
+    },
+    "gaussian_blur_s1": {
+      "param": 1.97,
+      "miou": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 1.75
+        },
+        "val_score": 0.4498355286490413,
+        "val_score_no_filter": 0.40498809135078573
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.0,
+          "amount": 3.0
+        },
+        "val_score": 0.8311348781937018,
+        "val_score_no_filter": 0.7863339275103982
+      }
+    },
+    "gaussian_blur_s2": {
+      "param": 3.03,
+      "miou": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 3.0
+        },
+        "val_score": 0.38626258830357313,
+        "val_score_no_filter": 0.3099840605643098
+      },
+      "top1": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 3.0
+        },
+        "val_score": 0.7706476530005942,
+        "val_score_no_filter": 0.6557338086749852
+      }
+    },
+    "gaussian_blur_s3": {
+      "param": 4.08,
+      "miou": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 2.25
+        },
+        "val_score": 0.3055449302618502,
+        "val_score_no_filter": 0.22108696586064766
+      },
+      "top1": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 2.5
+        },
+        "val_score": 0.6545454545454545,
+        "val_score_no_filter": 0.5231134878193702
+      }
+    },
+    "gaussian_blur_s4": {
+      "param": 5.57,
+      "miou": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 3.0
+        },
+        "val_score": 0.218871170669586,
+        "val_score_no_filter": 0.13153911835208115
+      },
+      "top1": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 3.0
+        },
+        "val_score": 0.49518716577540106,
+        "val_score_no_filter": 0.34973262032085556
+      }
+    }
+  },
+  "umd_category": {
+    "gaussian_noise_s1": {
+      "param": 0.04,
+      "miou": {
+        "filter": {
+          "sigma": 0.75
+        },
+        "val_score": 0.4507565919345865,
+        "val_score_no_filter": 0.4410963560139439
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.0
+        },
+        "val_score": 0.5727272727272728,
+        "val_score_no_filter": 0.5015151515151515
+      }
+    },
+    "gaussian_noise_s2": {
+      "param": 0.08,
+      "miou": {
+        "filter": {
+          "sigma": 1.0
+        },
+        "val_score": 0.42859069373314407,
+        "val_score_no_filter": 0.4084093886298726
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.25
+        },
+        "val_score": 0.5593939393939394,
+        "val_score_no_filter": 0.43454545454545457
+      }
+    },
+    "gaussian_noise_s3": {
+      "param": 0.14,
+      "miou": {
+        "filter": {
+          "sigma": 1.25
+        },
+        "val_score": 0.40476982883606993,
+        "val_score_no_filter": 0.3650180065304493
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.5
+        },
+        "val_score": 0.536969696969697,
+        "val_score_no_filter": 0.346969696969697
+      }
+    },
+    "gaussian_noise_s4": {
+      "param": 0.27,
+      "miou": {
+        "filter": {
+          "sigma": 1.75
+        },
+        "val_score": 0.3690783425098377,
+        "val_score_no_filter": 0.28742801612772123
+      },
+      "top1": {
+        "filter": {
+          "sigma": 1.5
+        },
+        "val_score": 0.49363636363636365,
+        "val_score_no_filter": 0.23090909090909092
+      }
+    },
+    "gaussian_blur_s1": {
+      "param": 1.37,
+      "miou": {
+        "filter": {
+          "sigma": 1.0,
+          "amount": 3.0
+        },
+        "val_score": 0.45451438108388,
+        "val_score_no_filter": 0.4300710746631932
+      },
+      "top1": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 1.25
+        },
+        "val_score": 0.5684848484848485,
+        "val_score_no_filter": 0.5318181818181819
+      }
+    },
+    "gaussian_blur_s2": {
+      "param": 1.82,
+      "miou": {
+        "filter": {
+          "sigma": 1.0,
+          "amount": 3.0
+        },
+        "val_score": 0.4323919193315918,
+        "val_score_no_filter": 0.3992726888740351
+      },
+      "top1": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 2.0
+        },
+        "val_score": 0.5451515151515153,
+        "val_score_no_filter": 0.4287878787878788
+      }
+    },
+    "gaussian_blur_s3": {
+      "param": 2.41,
+      "miou": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 3.0
+        },
+        "val_score": 0.41135854997887444,
+        "val_score_no_filter": 0.3604623046372105
+      },
+      "top1": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 3.0
+        },
+        "val_score": 0.4715151515151515,
+        "val_score_no_filter": 0.34424242424242424
+      }
+    },
+    "gaussian_blur_s4": {
+      "param": 8.88,
+      "miou": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 3.0
+        },
+        "val_score": 0.18816483849680554,
+        "val_score_no_filter": 0.14432113956967454
+      },
+      "top1": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 3.0
+        },
+        "val_score": 0.2518181818181818,
+        "val_score_no_filter": 0.2318181818181818
+      }
+    }
+  },
+  "umd_novel": {
+    "gaussian_noise_s1": {
+      "param": 0.04,
+      "miou": {
+        "filter": {
+          "sigma": 0.5
+        },
+        "val_score": 0.5332387145069214,
+        "val_score_no_filter": 0.5305555740460292
+      }
+    },
+    "gaussian_noise_s2": {
+      "param": 0.08,
+      "miou": {
+        "filter": {
+          "sigma": 0.5
+        },
+        "val_score": 0.5227496430056984,
+        "val_score_no_filter": 0.5045427162778477
+      }
+    },
+    "gaussian_noise_s3": {
+      "param": 0.14,
+      "miou": {
+        "filter": {
+          "sigma": 0.75
+        },
+        "val_score": 0.5047653559394351,
+        "val_score_no_filter": 0.4485306955498275
+      }
+    },
+    "gaussian_noise_s4": {
+      "param": 0.27,
+      "miou": {
+        "filter": {
+          "sigma": 1.25
+        },
+        "val_score": 0.46847948913518195,
+        "val_score_no_filter": 0.30076283705593715
+      }
+    },
+    "gaussian_blur_s1": {
+      "param": 1.37,
+      "miou": {
+        "filter": {
+          "sigma": 1.0,
+          "amount": 3.0
+        },
+        "val_score": 0.5205497581375377,
+        "val_score_no_filter": 0.485501520773924
+      }
+    },
+    "gaussian_blur_s2": {
+      "param": 1.82,
+      "miou": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 2.25
+        },
+        "val_score": 0.4996545614301426,
+        "val_score_no_filter": 0.45586627318433903
+      }
+    },
+    "gaussian_blur_s3": {
+      "param": 2.41,
+      "miou": {
+        "filter": {
+          "sigma": 2.0,
+          "amount": 3.0
+        },
+        "val_score": 0.47989802294287726,
+        "val_score_no_filter": 0.41504564310653486
+      }
+    },
+    "gaussian_blur_s4": {
+      "param": 8.88,
+      "miou": {
+        "filter": {
+          "sigma": 4.0,
+          "amount": 3.0
+        },
+        "val_score": 0.18511731518873312,
+        "val_score_no_filter": 0.14057007260057747
+      }
+    }
+  }
+}

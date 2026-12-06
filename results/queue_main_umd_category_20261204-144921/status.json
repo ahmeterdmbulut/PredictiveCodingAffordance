@@ -1,0 +1,106 @@
+[
+  {
+    "condition": "clean",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1939.3817443999942,
+    "folder": "eval_umd_category_test_clean_main_20261204-144929",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s1",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1935.1662513999981,
+    "folder": "eval_umd_category_test_gaussian_noise_s1_main_20261204-152150",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1926.9077201999971,
+    "folder": "eval_umd_category_test_gaussian_noise_s2_main_20261204-155405",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1928.6529077000014,
+    "folder": "eval_umd_category_test_gaussian_noise_s3_main_20261204-162611",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1933.0926538999993,
+    "folder": "eval_umd_category_test_gaussian_noise_s4_main_20261204-165820",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1931.078139499994,
+    "folder": "eval_umd_category_test_gaussian_blur_s1_main_20261204-173033",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1931.332622300004,
+    "folder": "eval_umd_category_test_gaussian_blur_s2_main_20261204-180245",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s3",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1936.218539900001,
+    "folder": "eval_umd_category_test_gaussian_blur_s3_main_20261204-183457",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s4",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 1942.5742277999962,
+    "folder": "eval_umd_category_test_gaussian_blur_s4_main_20261204-190712",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s1",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 2012.8529091000019,
+    "folder": "eval_umd_category_test_occlusion_s1_main_20261204-193935",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s2",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 2010.778900499994,
+    "folder": "eval_umd_category_test_occlusion_s2_main_20261204-201308",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s3",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 2030.6401704000018,
+    "folder": "eval_umd_category_test_occlusion_s3_main_20261204-204639",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s4",
+    "variant": "main",
+    "state": "ok",
+    "seconds": 2024.8713656000036,
+    "folder": "eval_umd_category_test_occlusion_s4_main_20261204-212032",
+    "problems": []
+  }
+]

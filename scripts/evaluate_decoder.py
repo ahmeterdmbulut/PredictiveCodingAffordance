@@ -4,8 +4,13 @@ Usage (repo root):
   python scripts/evaluate_decoder.py --train-run results/train_decoder_iit_aff_<stamp> --split val --device cuda
   python scripts/evaluate_decoder.py --train-run <run> --split val --n-crops 64 --tag smoke
   python scripts/evaluate_decoder.py --train-run <run> --split val --degradation occlusion --severity 4       --degradation-config results/degrade_calibration_<...>/proposed.json --n-crops 128 --tag provisional
-Writes results/eval_<dataset>[_<split kind>]_<split>_<condition>_main[_<tag>]_<timestamp>/ (condition =
-clean or <degradation>_s<severity>) with config.json, counts.npz, metrics.json, timing.json and, clean
+  python scripts/evaluate_decoder.py --train-run <run> --split val --degradation gaussian_noise --severity 2 --variant alpha0 --no-fbw
+  python scripts/evaluate_decoder.py --train-run <run> --split val --degradation gaussian_blur --severity 2 --filter-metric miou --T 0 --filters-file <val selection>
+Writes results/eval_<dataset>[_<split kind>]_<split>_<condition>_<variant>[_<tag>]_<timestamp>/ (condition =
+clean or <degradation>_s<severity>; variant = main, a control of src/variants.py, target_fb (feedback
+weights and sqrt(C) from scripts/train_feedback.py via --weights-dir / --c-sqrt-file) or filter_<metric>
+(filter baseline: the degraded image is filtered with the point chosen on val for that metric,
+configs/filters.json, then read out; use --T 0)) with config.json, counts.npz, metrics.json, timing.json and, clean
 only, drift.npz, drift_summary.json. Severity values come from configs/degradations.json (frozen,
 user-approved); any other --degradation-config (e.g. a calibration's proposed.json) marks the run
 provisional and is refused on the test split. The test split needs --allow-test
@@ -34,12 +39,16 @@ from src.datasets import build_dataset  # noqa: E402
 from src.degrade import KINDS, degrade  # noqa: E402
 from src.evaluate import load_heads, run_condition  # noqa: E402
 from src.gate1 import drift_summary  # noqa: E402
+from src.filters import FILTERED_KINDS, apply_filter  # noqa: E402
 from src.load_predify import DEFAULT_C_SQRT_PATH, HP_SETS, build_pvgg16, c_sqrt_values, get_device  # noqa: E402
 from src.metrics import iou_f1, nanmean_last, segmentation_scores, top1_correct  # noqa: E402
 from src.train_decoder import make_loader  # noqa: E402
+from src.variants import VARIANTS, apply_variant  # noqa: E402
 
 
 FROZEN_DEGRADATIONS = ROOT / "configs" / "degradations.json"
+APPROVED_FILTERS = ROOT / "configs" / "filters.json"        # user-approved val selection (CLAUDE.md control 5)
+DEFAULT_WEIGHTS = ROOT / "weights/predify/weights_pvgg16_imagenet"
 
 
 def parse_args() -> argparse.Namespace:
@@ -58,7 +67,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--severity", type=int, choices=[1, 2, 3, 4], default=None)
     p.add_argument("--degradation-config", type=Path, default=FROZEN_DEGRADATIONS)
     p.add_argument("--tag", default="")
-    p.add_argument("--weights-dir", type=Path, default=ROOT / "weights/predify/weights_pvgg16_imagenet")
+    p.add_argument("--variant", choices=[*VARIANTS, "target_fb"], default="main")
+    p.add_argument("--filter-metric", choices=["miou", "top1"], default=None,
+                   help="filter baseline: apply the filter selected on val for this metric (variant main, --T 0)")
+    p.add_argument("--filters-file", type=Path, default=APPROVED_FILTERS)
+    p.add_argument("--c-sqrt-file", type=Path, default=DEFAULT_C_SQRT_PATH)
+    p.add_argument("--weights-dir", type=Path, default=DEFAULT_WEIGHTS)
     p.add_argument("--external-dir", type=Path, default=ROOT / "external")
     p.add_argument("--out-root", type=Path, default=ROOT / "results")
     return p.parse_args()
@@ -75,6 +89,38 @@ def severity_value(path: Path, dataset: str, kind: str, severity: int) -> float:
         values = data[dataset]["severities"][kind]
     assert len(values) == 4, values
     return float(values[severity - 1])
+
+
+def _rel(path: Path) -> str:
+    """Repo-relative path for printing (absolute if outside the repo)."""
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def selected_filter(path: Path, split_key: str, condition: str, metric: str) -> dict:
+    """Filter point chosen on val: configs/filters.json {split_key: {condition: {metric: {"filter": ...}}}}
+    (or one scripts/select_filters.py selected.json, {"selected": {condition: ...}}, for val smokes)."""
+    data = json.loads(path.read_text())
+    table = data["selected"] if "selected" in data else data[split_key]
+    return dict(table[condition][metric]["filter"])
+
+
+def check_variant_args(args: argparse.Namespace) -> None:
+    """Refuse inconsistent variant / filter / weights combinations."""
+    custom = args.weights_dir.resolve() != DEFAULT_WEIGHTS.resolve() or args.c_sqrt_file.resolve() != DEFAULT_C_SQRT_PATH.resolve()
+    if args.variant == "target_fb" and not custom:
+        sys.exit("target_fb needs --weights-dir and --c-sqrt-file from scripts/train_feedback.py")
+    if args.variant != "target_fb" and custom:
+        sys.exit("--weights-dir / --c-sqrt-file only with --variant target_fb")
+    if args.filter_metric is not None:
+        if args.variant != "main" or args.degradation not in FILTERED_KINDS:
+            sys.exit(f"--filter-metric needs --variant main and --degradation in {FILTERED_KINDS}")
+        if args.split == "test" and args.filters_file.resolve() != APPROVED_FILTERS.resolve():
+            sys.exit("On the test split the filter comes only from the user-approved configs/filters.json.")
+        if not args.filters_file.exists():
+            sys.exit(f"{args.filters_file} is missing (filter selection must be approved by the user first)")
 
 
 def miou_curve(counts: np.ndarray) -> np.ndarray:
@@ -145,6 +191,7 @@ def main() -> None:
     degraded = args.degradation != "none"
     if degraded and args.severity is None:
         sys.exit("--degradation needs --severity 1..4")
+    check_variant_args(args)
     cfg_path = args.degradation_config if args.degradation_config.is_absolute() else ROOT / args.degradation_config
     provisional = degraded and cfg_path.resolve() != FROZEN_DEGRADATIONS.resolve()
     if args.split == "test" and provisional:
@@ -163,34 +210,42 @@ def main() -> None:
     sub = ds if args.n_crops is None else Subset(ds, list(range(min(args.n_crops, len(ds)))))
     loader = make_loader(sub, args.batch_size, args.num_workers)
     net = build_pvgg16(weights_dir=args.weights_dir, external_dir=args.external_dir,
-                       pcoder_type="PCoderN", hp_set="fixed", device=device)
+                       pcoder_type="PCoderN", hp_set="fixed", device=device, c_sqrt_path=args.c_sqrt_file)
+    variant_record = apply_variant(net, args.variant) if args.variant in VARIANTS else \
+        {"variant": args.variant, "seed": None, "weights_dir": str(args.weights_dir)}
     heads = load_heads(train_dir, tcfg, device)
     param = severity_value(cfg_path, targs["dataset"], args.degradation, args.severity) if degraded else None
-
-    def degrade_fn(x: torch.Tensor, batch: dict) -> tuple[torch.Tensor, torch.Tensor | None]:
-        return degrade(x, batch["content"].to(device), batch["uid"].tolist(), args.degradation, param)
-
-    fbw_ts = () if args.no_fbw else (0, T)
     kind = f"_{targs['split_kind']}" if targs["dataset"] == "umd" else ""      # UMD category / novel
     condition = f"{args.degradation}_s{args.severity}" if degraded else "clean"
-    name = f"eval_{targs['dataset']}{kind}_{args.split}_{condition}_main" + (f"_{args.tag}" if args.tag else "")
+    split_key = f"{targs['dataset']}{kind}"                                    # iit_aff, umd_category, umd_novel
+    filt = selected_filter(args.filters_file, split_key, condition, args.filter_metric) if args.filter_metric else None
+
+    def degrade_fn(x: torch.Tensor, batch: dict) -> tuple[torch.Tensor, torch.Tensor | None]:
+        content = batch["content"].to(device)
+        xd, occ = degrade(x, content, batch["uid"].tolist(), args.degradation, param)
+        return (xd if filt is None else apply_filter(xd, content, args.degradation, filt)), occ
+
+    fbw_ts = () if args.no_fbw else tuple(sorted({0, T}))
+    label = f"filter_{args.filter_metric}" if args.filter_metric else args.variant
+    name = f"eval_{targs['dataset']}{kind}_{args.split}_{condition}_{label}" + (f"_{args.tag}" if args.tag else "")
     out = args.out_root / f"{name}_{datetime.now():%Y%m%d-%H%M%S}"
     out.mkdir(parents=True, exist_ok=False)
     config = {"args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
               | {"out_root": "results", "train_run": train_dir.relative_to(ROOT).as_posix()},
-              "T": T, "n_crops": len(sub), "condition": condition, "pc_variant": "main (fixed + PCoderN)",
+              "T": T, "n_crops": len(sub), "condition": condition, "pc_variant": label, "variant": variant_record,
+              "filter": ({"metric": args.filter_metric, "params": filt, "file": str(args.filters_file)} if filt else None),
               "degradation": {"kind": args.degradation, "severity": args.severity, "param": param,
                               "config": cfg_path.relative_to(ROOT).as_posix() if degraded else None,
                               "provisional": provisional},
-              "hp_values": HP_SETS["fixed"], "c_sqrt": c_sqrt_values(net),
-              "c_sqrt_file": DEFAULT_C_SQRT_PATH.relative_to(ROOT).as_posix(),
+              "hp_values": HP_SETS["fixed"], "hp_values_used": variant_record.get("hp_values"),
+              "c_sqrt": c_sqrt_values(net), "c_sqrt_file": str(args.c_sqrt_file),
               "threshold_logit": dcfg["threshold_logit"], "fbw_ts": list(fbw_ts), "pid": os.getpid(), "readout_chunk": dcfg["eval"]["readout_chunk"],
               "drift": (f"||rep(t) - rep(0)|| / ||rep(0)|| (full map) on every {dcfg['eval']['drift_stride']}-th crop"
                         if not degraded else None),
               "torch": torch.__version__, "platform": platform.platform(),
               "cuda_device": torch.cuda.get_device_name() if device.type == "cuda" else None}
     (out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
-    print(f"Writing to {out.relative_to(ROOT).as_posix()} ({len(sub)} crops, T = {T}, batch {args.batch_size}, "
+    print(f"Writing to {_rel(out)} ({len(sub)} crops, T = {T}, batch {args.batch_size}, "
           f"pid {os.getpid()})", flush=True)
 
     if device.type == "cuda":
@@ -225,7 +280,7 @@ def main() -> None:
           f"{json.dumps(timing.get('gpu_memory', {}))}")
     if "t0_consistency" in metrics:
         print(f"t = 0 consistency: {'PASS' if metrics['t0_consistency']['pass'] else 'FAIL'}")
-    print(f"Saved to {out.relative_to(ROOT).as_posix()}")
+    print(f"Saved to {_rel(out)}")
 
 
 if __name__ == "__main__":

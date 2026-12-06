@@ -1,0 +1,33 @@
+{
+  "args": {
+    "variant": "alpha0",
+    "split": "iit_aff",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "none",
+      0,
+      "alpha0"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "alpha0"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "alpha0"
+    ],
+    [
+      "occlusion",
+      2,
+      "alpha0"
+    ]
+  ],
+  "estimate_s_per_job": 1506.3020000000001,
+  "deadline": "2026-12-10T23:59:00"
+}

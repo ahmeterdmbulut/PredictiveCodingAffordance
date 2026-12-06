@@ -1,0 +1,78 @@
+{
+  "args": {
+    "variant": "main",
+    "split": "umd_category",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "none",
+      0,
+      "main"
+    ],
+    [
+      "gaussian_noise",
+      1,
+      "main"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "main"
+    ],
+    [
+      "gaussian_noise",
+      3,
+      "main"
+    ],
+    [
+      "gaussian_noise",
+      4,
+      "main"
+    ],
+    [
+      "gaussian_blur",
+      1,
+      "main"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "main"
+    ],
+    [
+      "gaussian_blur",
+      3,
+      "main"
+    ],
+    [
+      "gaussian_blur",
+      4,
+      "main"
+    ],
+    [
+      "occlusion",
+      1,
+      "main"
+    ],
+    [
+      "occlusion",
+      2,
+      "main"
+    ],
+    [
+      "occlusion",
+      3,
+      "main"
+    ],
+    [
+      "occlusion",
+      4,
+      "main"
+    ]
+  ],
+  "estimate_s_per_job": 1931.2,
+  "deadline": "2026-12-10T23:59:00"
+}

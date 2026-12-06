@@ -1,0 +1,130 @@
+[
+  {
+    "condition": "gaussian_noise_s1",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 189.91213209999842,
+    "folder": "eval_umd_category_test_gaussian_noise_s1_filter_miou_20261206-005033",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s1",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 191.86416619998636,
+    "folder": "eval_umd_category_test_gaussian_noise_s1_filter_top1_20261206-005343",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 191.71758049997152,
+    "folder": "eval_umd_category_test_gaussian_noise_s2_filter_miou_20261206-005655",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 192.91028969999752,
+    "folder": "eval_umd_category_test_gaussian_noise_s2_filter_top1_20261206-010006",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 193.41329090000363,
+    "folder": "eval_umd_category_test_gaussian_noise_s3_filter_miou_20261206-010320",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 191.39116050000302,
+    "folder": "eval_umd_category_test_gaussian_noise_s3_filter_top1_20261206-010633",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 191.44535920000635,
+    "folder": "eval_umd_category_test_gaussian_noise_s4_filter_miou_20261206-010944",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 191.02045819998602,
+    "folder": "eval_umd_category_test_gaussian_noise_s4_filter_top1_20261206-011256",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 186.13786450002226,
+    "folder": "eval_umd_category_test_gaussian_blur_s1_filter_miou_20261206-011606",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 186.2352860000101,
+    "folder": "eval_umd_category_test_gaussian_blur_s1_filter_top1_20261206-011913",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 187.74198300001444,
+    "folder": "eval_umd_category_test_gaussian_blur_s2_filter_miou_20261206-012219",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 187.62294950001524,
+    "folder": "eval_umd_category_test_gaussian_blur_s2_filter_top1_20261206-012528",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s3",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 185.50610339999548,
+    "folder": "eval_umd_category_test_gaussian_blur_s3_filter_miou_20261206-012835",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s3",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 184.82737849999103,
+    "folder": "eval_umd_category_test_gaussian_blur_s3_filter_top1_20261206-013140",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s4",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 187.01694729999872,
+    "folder": "eval_umd_category_test_gaussian_blur_s4_filter_miou_20261206-013445",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s4",
+    "variant": "filter_top1",
+    "state": "ok",
+    "seconds": 186.0861918000155,
+    "folder": "eval_umd_category_test_gaussian_blur_s4_filter_top1_20261206-013752",
+    "problems": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "c_sqrt": [
+    8.660253524780273,
+    65.66976928710938,
+    123.21754455566406,
+    171.03573608398438,
+    229.050048828125
+  ],
+  "c": [
+    74.99999111346915,
+    4312.518598222174,
+    15182.563286327058,
+    29253.223017790355,
+    52463.92486816645
+  ],
+  "temporary": false,
+  "metadata": {
+    "input": "umd_category train crops (16, numpy seed 0)",
+    "ids": [
+      "umd/bowl_01/00000187",
+      "umd/bowl_04/00000001",
+      "umd/bowl_06/00000148",
+      "umd/knife_04/00000049",
+      "umd/knife_12/00000118",
+      "umd/ladle_03/00000202",
+      "umd/mug_17/00000094",
+      "umd/mug_17/00000166",
+      "umd/saw_02/00000193",
+      "umd/scissors_03/00000238",
+      "umd/scissors_05/00000151",
+      "umd/shears_02/00000259",
+      "umd/spoon_04/00000091",
+      "umd/spoon_07/00000223",
+      "umd/trowel_05/00000037",
+      "umd/turner_02/00000244"
+    ],
+    "seed": 0,
+    "device": "cpu",
+    "cudnn": false,
+    "weights": "weights/ in this folder"
+  }
+}

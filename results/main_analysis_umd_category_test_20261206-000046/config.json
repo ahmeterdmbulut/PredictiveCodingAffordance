@@ -1,0 +1,41 @@
+{
+  "args": {
+    "split": "umd_category",
+    "stage": "test",
+    "glob": "None",
+    "tag": "",
+    "out_root": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\results"
+  },
+  "analysis": {
+    "gain_t": [
+      0,
+      10
+    ],
+    "best_t_range": [
+      1,
+      10
+    ],
+    "n_boot": 10000,
+    "boot_seed": 0,
+    "level": 0.95,
+    "recovery_margin_pp": 2.0,
+    "max_undefined_r_share": 0.05,
+    "multiple_comparison_correction": null
+  },
+  "val_run_for_thresholds": "results/eval_umd_val_clean_main_20261129-224916",
+  "runs": {
+    "clean": "results/eval_umd_category_test_clean_main_20261204-144929",
+    "gaussian_noise_s1": "results/eval_umd_category_test_gaussian_noise_s1_main_20261204-152150",
+    "gaussian_noise_s2": "results/eval_umd_category_test_gaussian_noise_s2_main_20261204-155405",
+    "gaussian_noise_s3": "results/eval_umd_category_test_gaussian_noise_s3_main_20261204-162611",
+    "gaussian_noise_s4": "results/eval_umd_category_test_gaussian_noise_s4_main_20261204-165820",
+    "gaussian_blur_s1": "results/eval_umd_category_test_gaussian_blur_s1_main_20261204-173033",
+    "gaussian_blur_s2": "results/eval_umd_category_test_gaussian_blur_s2_main_20261204-180245",
+    "gaussian_blur_s3": "results/eval_umd_category_test_gaussian_blur_s3_main_20261204-183457",
+    "gaussian_blur_s4": "results/eval_umd_category_test_gaussian_blur_s4_main_20261204-190712",
+    "occlusion_s1": "results/eval_umd_category_test_occlusion_s1_main_20261204-193935",
+    "occlusion_s2": "results/eval_umd_category_test_occlusion_s2_main_20261204-201308",
+    "occlusion_s3": "results/eval_umd_category_test_occlusion_s3_main_20261204-204639",
+    "occlusion_s4": "results/eval_umd_category_test_occlusion_s4_main_20261204-212032"
+  }
+}

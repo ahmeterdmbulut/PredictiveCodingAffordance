@@ -1,0 +1,41 @@
+{
+  "args": {
+    "train_run": "results\\train_decoder_iit_aff_20261129-154404",
+    "device": "cuda",
+    "epochs": 30,
+    "patience": 5,
+    "batch_size": 16,
+    "num_workers": 4,
+    "seed": 0,
+    "n_crops": null,
+    "tag": "",
+    "weights_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\weights\\predify\\weights_pvgg16_imagenet",
+    "external_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\external",
+    "out_root": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\results"
+  },
+  "dataset": "iit_aff",
+  "upstream_optimizer": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "scheduler": null,
+    "source": "external/predify/examples/PVGG16/train_config.toml L29-36; train_feedback_weights.py L89-96"
+  },
+  "init": "ImageNet feedback weights",
+  "loss": "sum over PCoders of MSE(pmodule_n(rep_n), rep_(n-1)), pc1 -> input; t = 0 reps; whole map",
+  "best_epoch": 30,
+  "best_val_loss_sum": 6.533510908484459,
+  "c_sqrt": [
+    8.660253524780273,
+    66.42208862304688,
+    122.53520202636719,
+    171.2525177001953,
+    229.14996337890625
+  ],
+  "n_train": 7326,
+  "n_val": 2805,
+  "git_commit": "40128b3e7453b295a699ebdeb20a09ff57c98921",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

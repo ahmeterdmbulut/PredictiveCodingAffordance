@@ -1,0 +1,33 @@
+{
+  "args": {
+    "variant": "random",
+    "split": "umd_novel",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "none",
+      0,
+      "random"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "random"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "random"
+    ],
+    [
+      "occlusion",
+      2,
+      "random"
+    ]
+  ],
+  "estimate_s_per_job": 959.418,
+  "deadline": "2026-12-10T23:59:00"
+}

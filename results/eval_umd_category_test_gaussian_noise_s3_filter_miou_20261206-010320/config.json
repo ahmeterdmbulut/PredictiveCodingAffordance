@@ -1,0 +1,132 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_umd_category_20261129-220301",
+    "split": "test",
+    "allow_test": true,
+    "device": "cuda",
+    "T": 0,
+    "batch_size": 16,
+    "n_crops": null,
+    "num_workers": 4,
+    "no_fbw": true,
+    "log_every": 50,
+    "degradation": "gaussian_noise",
+    "severity": 3,
+    "degradation_config": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\degradations.json",
+    "tag": "",
+    "variant": "main",
+    "filter_metric": "miou",
+    "filters_file": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\filters.json",
+    "c_sqrt_file": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\pcoder_c_sqrt.json",
+    "weights_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\weights\\predify\\weights_pvgg16_imagenet",
+    "external_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\external",
+    "out_root": "results"
+  },
+  "T": 0,
+  "n_crops": 4678,
+  "condition": "gaussian_noise_s3",
+  "pc_variant": "filter_miou",
+  "variant": {
+    "variant": "main",
+    "seed": null,
+    "hp_values": {
+      "ffm": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ],
+      "fbm": [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612
+      ],
+      "erm": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ]
+    }
+  },
+  "filter": {
+    "metric": "miou",
+    "params": {
+      "sigma": 1.25
+    },
+    "file": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\filters.json"
+  },
+  "degradation": {
+    "kind": "gaussian_noise",
+    "severity": 3,
+    "param": 0.14,
+    "config": "configs/degradations.json",
+    "provisional": false
+  },
+  "hp_values": {
+    "ffm": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "fbm": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "erm": [
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ]
+  },
+  "hp_values_used": {
+    "ffm": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ],
+    "fbm": [
+      0.10000000149011612,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.10000000149011612
+    ],
+    "erm": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ]
+  },
+  "c_sqrt": [
+    8.660253524780273,
+    66.94984436035156,
+    125.13435363769531,
+    168.78366088867188,
+    221.53256225585938
+  ],
+  "c_sqrt_file": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\pcoder_c_sqrt.json",
+  "threshold_logit": 0.0,
+  "fbw_ts": [],
+  "pid": 3148,
+  "readout_chunk": 4,
+  "drift": null,
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

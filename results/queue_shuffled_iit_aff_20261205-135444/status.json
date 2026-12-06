@@ -1,0 +1,34 @@
+[
+  {
+    "condition": "clean",
+    "variant": "shuffled",
+    "state": "ok",
+    "seconds": 1665.1775980999955,
+    "folder": "eval_iit_aff_test_clean_shuffled_20261205-135454",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "shuffled",
+    "state": "ok",
+    "seconds": 1674.8675182000006,
+    "folder": "eval_iit_aff_test_gaussian_noise_s2_shuffled_20261205-142240",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "shuffled",
+    "state": "ok",
+    "seconds": 1664.7483833000006,
+    "folder": "eval_iit_aff_test_gaussian_blur_s2_shuffled_20261205-145035",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s2",
+    "variant": "shuffled",
+    "state": "ok",
+    "seconds": 1748.8650148000015,
+    "folder": "eval_iit_aff_test_occlusion_s2_shuffled_20261205-151821",
+    "problems": []
+  }
+]

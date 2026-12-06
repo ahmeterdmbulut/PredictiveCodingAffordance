@@ -1,0 +1,93 @@
+{
+  "args": {
+    "variant": "filter",
+    "split": "iit_aff",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "gaussian_noise",
+      1,
+      "filter_miou"
+    ],
+    [
+      "gaussian_noise",
+      1,
+      "filter_top1"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "filter_miou"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "filter_top1"
+    ],
+    [
+      "gaussian_noise",
+      3,
+      "filter_miou"
+    ],
+    [
+      "gaussian_noise",
+      3,
+      "filter_top1"
+    ],
+    [
+      "gaussian_noise",
+      4,
+      "filter_miou"
+    ],
+    [
+      "gaussian_noise",
+      4,
+      "filter_top1"
+    ],
+    [
+      "gaussian_blur",
+      1,
+      "filter_miou"
+    ],
+    [
+      "gaussian_blur",
+      1,
+      "filter_top1"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "filter_miou"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "filter_top1"
+    ],
+    [
+      "gaussian_blur",
+      3,
+      "filter_miou"
+    ],
+    [
+      "gaussian_blur",
+      3,
+      "filter_top1"
+    ],
+    [
+      "gaussian_blur",
+      4,
+      "filter_miou"
+    ],
+    [
+      "gaussian_blur",
+      4,
+      "filter_top1"
+    ]
+  ],
+  "estimate_s_per_job": 191.482,
+  "deadline": "2026-12-10T23:59:00"
+}

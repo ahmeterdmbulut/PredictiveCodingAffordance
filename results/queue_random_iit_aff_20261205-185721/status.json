@@ -1,0 +1,34 @@
+[
+  {
+    "condition": "clean",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1659.611245600012,
+    "folder": "eval_iit_aff_test_clean_random_20261205-185729",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1667.4648229000159,
+    "folder": "eval_iit_aff_test_gaussian_noise_s2_random_20261205-192509",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1665.301672200003,
+    "folder": "eval_iit_aff_test_gaussian_blur_s2_random_20261205-195257",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s2",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1747.6573063999822,
+    "folder": "eval_iit_aff_test_occlusion_s2_random_20261205-202042",
+    "problems": []
+  }
+]

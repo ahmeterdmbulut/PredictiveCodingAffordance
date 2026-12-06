@@ -1,0 +1,82 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_umd_category_20261129-220301",
+    "split": "test",
+    "allow_test": true,
+    "device": "cuda",
+    "T": null,
+    "batch_size": 16,
+    "n_crops": null,
+    "num_workers": 4,
+    "no_fbw": true,
+    "log_every": 50,
+    "degradation": "none",
+    "severity": null,
+    "degradation_config": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\degradations.json",
+    "tag": "",
+    "variant": "target_fb",
+    "filter_metric": null,
+    "filters_file": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\filters.json",
+    "c_sqrt_file": "results\\train_feedback_umd_category_20261206-040553\\pcoder_c_sqrt.json",
+    "weights_dir": "results\\train_feedback_umd_category_20261206-040553\\weights",
+    "external_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\external",
+    "out_root": "results"
+  },
+  "T": 10,
+  "n_crops": 4678,
+  "condition": "clean",
+  "pc_variant": "target_fb",
+  "variant": {
+    "variant": "target_fb",
+    "seed": null,
+    "weights_dir": "results\\train_feedback_umd_category_20261206-040553\\weights"
+  },
+  "filter": null,
+  "degradation": {
+    "kind": "none",
+    "severity": null,
+    "param": null,
+    "config": null,
+    "provisional": false
+  },
+  "hp_values": {
+    "ffm": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "fbm": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "erm": [
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ]
+  },
+  "hp_values_used": null,
+  "c_sqrt": [
+    8.660253524780273,
+    65.66976928710938,
+    123.21754455566406,
+    171.03573608398438,
+    229.050048828125
+  ],
+  "c_sqrt_file": "results\\train_feedback_umd_category_20261206-040553\\pcoder_c_sqrt.json",
+  "threshold_logit": 0.0,
+  "fbw_ts": [],
+  "pid": 30928,
+  "readout_chunk": 4,
+  "drift": "||rep(t) - rep(0)|| / ||rep(0)|| (full map) on every 10-th crop",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

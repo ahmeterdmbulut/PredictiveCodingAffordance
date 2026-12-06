@@ -1,0 +1,33 @@
+{
+  "args": {
+    "variant": "lambda0",
+    "split": "umd_category",
+    "allow_test": true,
+    "device": "cuda",
+    "dry_run": false
+  },
+  "jobs": [
+    [
+      "none",
+      0,
+      "lambda0"
+    ],
+    [
+      "gaussian_noise",
+      2,
+      "lambda0"
+    ],
+    [
+      "gaussian_blur",
+      2,
+      "lambda0"
+    ],
+    [
+      "occlusion",
+      2,
+      "lambda0"
+    ]
+  ],
+  "estimate_s_per_job": 1641.1640000000004,
+  "deadline": "2026-12-10T23:59:00"
+}

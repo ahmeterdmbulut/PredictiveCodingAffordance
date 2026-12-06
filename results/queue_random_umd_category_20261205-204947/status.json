@@ -1,0 +1,34 @@
+[
+  {
+    "condition": "clean",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1808.0343390000053,
+    "folder": "eval_umd_category_test_clean_random_20261205-204955",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1811.3496225999843,
+    "folder": "eval_umd_category_test_gaussian_noise_s2_random_20261205-212003",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1807.452836500015,
+    "folder": "eval_umd_category_test_gaussian_blur_s2_random_20261205-215016",
+    "problems": []
+  },
+  {
+    "condition": "occlusion_s2",
+    "variant": "random",
+    "state": "ok",
+    "seconds": 1894.0270122000074,
+    "folder": "eval_umd_category_test_occlusion_s2_random_20261205-222025",
+    "problems": []
+  }
+]

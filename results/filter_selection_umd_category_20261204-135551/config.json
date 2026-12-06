@@ -1,0 +1,280 @@
+{
+  "args": {
+    "train_run": "results/train_decoder_umd_category_20261129-220301",
+    "device": "cuda",
+    "batch_size": 16,
+    "num_workers": 4,
+    "n_crops": null,
+    "log_every": 50,
+    "tag": "",
+    "out_root": "results"
+  },
+  "dataset": "umd",
+  "split_kind": "category",
+  "split": "val",
+  "n_crops": 1100,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "model": "plain VGG16 features (= PVGG16 t = 0) + trained heads",
+  "grids": {
+    "gaussian_noise": [
+      {
+        "sigma": 0.0
+      },
+      {
+        "sigma": 0.25
+      },
+      {
+        "sigma": 0.5
+      },
+      {
+        "sigma": 0.75
+      },
+      {
+        "sigma": 1.0
+      },
+      {
+        "sigma": 1.25
+      },
+      {
+        "sigma": 1.5
+      },
+      {
+        "sigma": 1.75
+      },
+      {
+        "sigma": 2.0
+      },
+      {
+        "sigma": 2.25
+      },
+      {
+        "sigma": 2.5
+      },
+      {
+        "sigma": 2.75
+      },
+      {
+        "sigma": 3.0
+      }
+    ],
+    "gaussian_blur": [
+      {
+        "sigma": 0.0,
+        "amount": 0.0
+      },
+      {
+        "sigma": 1.0,
+        "amount": 0.25
+      },
+      {
+        "sigma": 2.0,
+        "amount": 0.25
+      },
+      {
+        "sigma": 4.0,
+        "amount": 0.25
+      },
+      {
+        "sigma": 1.0,
+        "amount": 0.5
+      },
+      {
+        "sigma": 2.0,
+        "amount": 0.5
+      },
+      {
+        "sigma": 4.0,
+        "amount": 0.5
+      },
+      {
+        "sigma": 1.0,
+        "amount": 0.75
+      },
+      {
+        "sigma": 2.0,
+        "amount": 0.75
+      },
+      {
+        "sigma": 4.0,
+        "amount": 0.75
+      },
+      {
+        "sigma": 1.0,
+        "amount": 1.0
+      },
+      {
+        "sigma": 2.0,
+        "amount": 1.0
+      },
+      {
+        "sigma": 4.0,
+        "amount": 1.0
+      },
+      {
+        "sigma": 1.0,
+        "amount": 1.25
+      },
+      {
+        "sigma": 2.0,
+        "amount": 1.25
+      },
+      {
+        "sigma": 4.0,
+        "amount": 1.25
+      },
+      {
+        "sigma": 1.0,
+        "amount": 1.5
+      },
+      {
+        "sigma": 2.0,
+        "amount": 1.5
+      },
+      {
+        "sigma": 4.0,
+        "amount": 1.5
+      },
+      {
+        "sigma": 1.0,
+        "amount": 1.75
+      },
+      {
+        "sigma": 2.0,
+        "amount": 1.75
+      },
+      {
+        "sigma": 4.0,
+        "amount": 1.75
+      },
+      {
+        "sigma": 1.0,
+        "amount": 2.0
+      },
+      {
+        "sigma": 2.0,
+        "amount": 2.0
+      },
+      {
+        "sigma": 4.0,
+        "amount": 2.0
+      },
+      {
+        "sigma": 1.0,
+        "amount": 2.25
+      },
+      {
+        "sigma": 2.0,
+        "amount": 2.25
+      },
+      {
+        "sigma": 4.0,
+        "amount": 2.25
+      },
+      {
+        "sigma": 1.0,
+        "amount": 2.5
+      },
+      {
+        "sigma": 2.0,
+        "amount": 2.5
+      },
+      {
+        "sigma": 4.0,
+        "amount": 2.5
+      },
+      {
+        "sigma": 1.0,
+        "amount": 2.75
+      },
+      {
+        "sigma": 2.0,
+        "amount": 2.75
+      },
+      {
+        "sigma": 4.0,
+        "amount": 2.75
+      },
+      {
+        "sigma": 1.0,
+        "amount": 3.0
+      },
+      {
+        "sigma": 2.0,
+        "amount": 3.0
+      },
+      {
+        "sigma": 4.0,
+        "amount": 3.0
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "kind": "gaussian_noise",
+      "severity": 1,
+      "param": 0.04
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 2,
+      "param": 0.08
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 3,
+      "param": 0.14
+    },
+    {
+      "kind": "gaussian_noise",
+      "severity": 4,
+      "param": 0.27
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 1,
+      "param": 1.37
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 2,
+      "param": 1.82
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 3,
+      "param": 2.41
+    },
+    {
+      "kind": "gaussian_blur",
+      "severity": 4,
+      "param": 8.88
+    }
+  ],
+  "selection": "each split's own val, t = 0, seed mean, argmax per (split, kind, severity, metric); ties -> weakest filter",
+  "clean_miou_seed_mean": 0.4662585823919335,
+  "clean_top1_mean": 0.5781818181818181,
+  "clean_check": {
+    "0": {
+      "same_correct_crops": true,
+      "same_counts": true
+    },
+    "1": {
+      "same_correct_crops": true,
+      "same_counts": true
+    },
+    "2": {
+      "same_correct_crops": true,
+      "same_counts": true
+    }
+  },
+  "seconds": 1988.5127119999997,
+  "git_commit": "40128b3e7453b295a699ebdeb20a09ff57c98921",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "gpu_max_allocated_gb": 1.196957184
+}

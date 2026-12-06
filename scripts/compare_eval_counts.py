@@ -52,7 +52,7 @@ def compare(run: Path, ref: Path, t0_only: bool = False) -> dict:
     out["rel_ok_t_ge_1"] = bool((rel[:, 1:] <= REL_TOL).all())
     out["miou_ok_t_ge_1"] = bool((dmiou[:, 1:] <= MIOU_TOL_PP).all())
     ok = out["t0_identical"] and (t0_only or (out["rel_ok_t_ge_1"] and out["miou_ok_t_ge_1"]))
-    if a["cat_logits"].size:
+    if "cat_logits" in a.files and a["cat_logits"].size:                            # UMD novel: no category
         same = a["cat_logits"].argmax(-1) == b["cat_logits"][:, :, :n].argmax(-1)    # [S, T+1, N]
         out["cat_argmax_t0_identical"] = bool(same[:, 0].all())
         out["cat_argmax_mismatch_t_ge_1"] = {"n": int((~same[:, 1:]).sum()), "of": int(same[:, 1:].size),

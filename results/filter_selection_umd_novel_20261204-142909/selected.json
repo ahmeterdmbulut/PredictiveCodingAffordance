@@ -1,0 +1,109 @@
+{
+  "status": "SELECTED on val by the frozen rule; show to the user before any test run",
+  "dataset": "umd",
+  "split_kind": "novel",
+  "train_run": "results/train_decoder_umd_novel_20261129-222447",
+  "n_crops": 726,
+  "selected": {
+    "gaussian_noise_s1": {
+      "param": 0.04,
+      "miou": {
+        "index": 2,
+        "filter": {
+          "sigma": 0.5
+        },
+        "val_score": 0.5332387145069214,
+        "val_score_no_filter": 0.5305555740460292,
+        "gain_vs_no_filter": 0.0026831404608922416
+      }
+    },
+    "gaussian_noise_s2": {
+      "param": 0.08,
+      "miou": {
+        "index": 2,
+        "filter": {
+          "sigma": 0.5
+        },
+        "val_score": 0.5227496430056984,
+        "val_score_no_filter": 0.5045427162778477,
+        "gain_vs_no_filter": 0.018206926727850625
+      }
+    },
+    "gaussian_noise_s3": {
+      "param": 0.14,
+      "miou": {
+        "index": 3,
+        "filter": {
+          "sigma": 0.75
+        },
+        "val_score": 0.5047653559394351,
+        "val_score_no_filter": 0.4485306955498275,
+        "gain_vs_no_filter": 0.05623466038960756
+      }
+    },
+    "gaussian_noise_s4": {
+      "param": 0.27,
+      "miou": {
+        "index": 5,
+        "filter": {
+          "sigma": 1.25
+        },
+        "val_score": 0.46847948913518195,
+        "val_score_no_filter": 0.30076283705593715,
+        "gain_vs_no_filter": 0.1677166520792448
+      }
+    },
+    "gaussian_blur_s1": {
+      "param": 1.37,
+      "miou": {
+        "index": 34,
+        "filter": {
+          "sigma": 1.0,
+          "amount": 3.0
+        },
+        "val_score": 0.5205497581375377,
+        "val_score_no_filter": 0.485501520773924,
+        "gain_vs_no_filter": 0.03504823736361368
+      }
+    },
+    "gaussian_blur_s2": {
+      "param": 1.82,
+      "miou": {
+        "index": 26,
+        "filter": {
+          "sigma": 2.0,
+          "amount": 2.25
+        },
+        "val_score": 0.4996545614301426,
+        "val_score_no_filter": 0.45586627318433903,
+        "gain_vs_no_filter": 0.04378828824580355
+      }
+    },
+    "gaussian_blur_s3": {
+      "param": 2.41,
+      "miou": {
+        "index": 35,
+        "filter": {
+          "sigma": 2.0,
+          "amount": 3.0
+        },
+        "val_score": 0.47989802294287726,
+        "val_score_no_filter": 0.41504564310653486,
+        "gain_vs_no_filter": 0.0648523798363424
+      }
+    },
+    "gaussian_blur_s4": {
+      "param": 8.88,
+      "miou": {
+        "index": 36,
+        "filter": {
+          "sigma": 4.0,
+          "amount": 3.0
+        },
+        "val_score": 0.18511731518873312,
+        "val_score_no_filter": 0.14057007260057747,
+        "gain_vs_no_filter": 0.04454724258815565
+      }
+    }
+  }
+}

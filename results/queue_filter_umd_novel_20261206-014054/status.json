@@ -1,0 +1,66 @@
+[
+  {
+    "condition": "gaussian_noise_s1",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 118.79623850001371,
+    "folder": "eval_umd_novel_test_gaussian_noise_s1_filter_miou_20261206-014101",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 118.78573209999013,
+    "folder": "eval_umd_novel_test_gaussian_noise_s2_filter_miou_20261206-014300",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 119.82471749998513,
+    "folder": "eval_umd_novel_test_gaussian_noise_s3_filter_miou_20261206-014459",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 119.15112070000032,
+    "folder": "eval_umd_novel_test_gaussian_noise_s4_filter_miou_20261206-014659",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 115.72569590000785,
+    "folder": "eval_umd_novel_test_gaussian_blur_s1_filter_miou_20261206-014858",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 115.1494406000129,
+    "folder": "eval_umd_novel_test_gaussian_blur_s2_filter_miou_20261206-015054",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s3",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 115.1601785000239,
+    "folder": "eval_umd_novel_test_gaussian_blur_s3_filter_miou_20261206-015249",
+    "problems": []
+  },
+  {
+    "condition": "gaussian_blur_s4",
+    "variant": "filter_miou",
+    "state": "ok",
+    "seconds": 115.55747559998417,
+    "folder": "eval_umd_novel_test_gaussian_blur_s4_filter_miou_20261206-015444",
+    "problems": []
+  }
+]

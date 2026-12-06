@@ -1,0 +1,8 @@
+{
+  "seconds": 1221.4885270999948,
+  "s_per_image": 0.45903364415633024,
+  "gpu_memory": {
+    "max_allocated_gb": 3.649585664,
+    "max_reserved_gb": 5.05413632
+  }
+}
