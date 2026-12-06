@@ -118,6 +118,20 @@ Runs:
      category of the frozen seed-0 heads at t = T = 4) on clean train crops.
      Runs only if 1-5 are done and time is left; else reported as not done
      (degradations are test-only, so the clean training signal is weak).
+     Details (approved 2026-12-06, after controls 1-5 and 7, before any
+     supervised result; answers the proposal feedback "learned vs other
+     recurrent feedback" only partly: same update rule, other objective):
+     init = ImageNet feedback weights; loss at t = 4 = affordance loss of the
+     frozen seed-0 decoder (BCE + Dice 1:1) + category CE (1:1; UMD novel:
+     affordance only); upstream build_graph = True path, error gradient grd
+     treated as a constant (no create_graph, predify/modules/base.py L124-130,
+     L255-); optimizer as target_fb (SGD lr 1e-3, wd 5e-4, not tuned);
+     OFFICIAL sqrt(C) in training and eval (the dynamics are trained with it);
+     best epoch by clean val task loss at t = 4, epoch 0 = ImageNet weights
+     included; <= 10 epochs, patience 5, seed 0, horizontal flip; batch size
+     from GPU memory (smoke), lr unchanged. If the smoke-measured time for all
+     three splits exceeds 30 h, max epochs is lowered (time only). Eval like
+     controls 1-4. Seed 0's heads were used in training (stated in the report).
   7. target_fb: pmodules fine-tuned from the ImageNet feedback weights with
      Predify's reconstruction loss (pmodule_n(rep_n) -> rep_(n-1), pc1 -> input;
      MSE) on t = 0 reps of clean train crops, one per split, seed 0, best val

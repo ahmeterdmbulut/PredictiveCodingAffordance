@@ -23,7 +23,12 @@
     "shuffled":   {"conditions": "controls", "fbw_ts": [], "priority": 3, "seed": 0, "note": "permute elements within each pmodule weight / bias tensor"},
     "random":     {"conditions": "controls", "fbw_ts": [], "priority": 4, "seed": 0, "note": "PyTorch default ConvTranspose2d init"},
     "filter":     {"conditions": "filter",   "fbw_ts": [], "priority": 5, "T": 0, "select_for": ["miou", "top1"]},
-    "supervised": {"conditions": "controls", "fbw_ts": [], "priority": 6, "optional": true, "train_T": 4, "head_seed": 0},
+    "supervised": {"conditions": "controls", "fbw_ts": [], "priority": 6, "optional": true, "train_T": 4, "head_seed": 0,
+                   "details_approved": "2026-12-06", "seed": 0, "init": "imagenet_feedback",
+                   "loss": "affordance (BCE + Dice 1:1) + category CE, 1:1, at t = train_T; umd_novel affordance only",
+                   "optimizer": {"name": "SGD", "lr": 1e-3, "weight_decay": 5e-4}, "c_sqrt": "official",
+                   "max_epochs": 10, "patience": 5, "select": "clean val task loss at t = train_T, epoch 0 included",
+                   "max_total_hours": 30},
     "target_fb":  {"conditions": "controls", "fbw_ts": [], "priority": 7, "seed": 0, "init": "imagenet_feedback", "patience": 5,
                    "c_sqrt": {"n_crops": 16, "seed": 0, "device": "cpu", "cudnn": false}}
   },
