@@ -1,0 +1,23 @@
+{
+  "args": {
+    "splits": "['iit_aff', 'umd_category', 'umd_novel']",
+    "tag": "",
+    "out_root": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\results"
+  },
+  "analysis": {
+    "gain_t": [
+      0,
+      10
+    ],
+    "best_t_range": [
+      1,
+      10
+    ],
+    "n_boot": 10000,
+    "boot_seed": 0,
+    "level": 0.95,
+    "recovery_margin_pp": 2.0,
+    "max_undefined_r_share": 0.05,
+    "multiple_comparison_correction": null
+  }
+}

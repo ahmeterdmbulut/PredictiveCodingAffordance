@@ -8,7 +8,8 @@ Usage (repo root):
   python scripts/evaluate_decoder.py --train-run <run> --split val --degradation gaussian_blur --severity 2 --filter-metric miou --T 0 --filters-file <val selection>
 Writes results/eval_<dataset>[_<split kind>]_<split>_<condition>_<variant>[_<tag>]_<timestamp>/ (condition =
 clean or <degradation>_s<severity>; variant = main, a control of src/variants.py, target_fb (feedback
-weights and sqrt(C) from scripts/train_feedback.py via --weights-dir / --c-sqrt-file) or filter_<metric>
+weights and sqrt(C) from scripts/train_feedback.py via --weights-dir / --c-sqrt-file), supervised (feedback
+weights from scripts/train_supervised.py via --weights-dir, official sqrt(C)) or filter_<metric>
 (filter baseline: the degraded image is filtered with the point chosen on val for that metric,
 configs/filters.json, then read out; use --T 0)) with config.json, counts.npz, metrics.json, timing.json and, clean
 only, drift.npz, drift_summary.json. Severity values come from configs/degradations.json (frozen,
@@ -67,7 +68,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--severity", type=int, choices=[1, 2, 3, 4], default=None)
     p.add_argument("--degradation-config", type=Path, default=FROZEN_DEGRADATIONS)
     p.add_argument("--tag", default="")
-    p.add_argument("--variant", choices=[*VARIANTS, "target_fb"], default="main")
+    p.add_argument("--variant", choices=[*VARIANTS, "target_fb", "supervised"], default="main")
     p.add_argument("--filter-metric", choices=["miou", "top1"], default=None,
                    help="filter baseline: apply the filter selected on val for this metric (variant main, --T 0)")
     p.add_argument("--filters-file", type=Path, default=APPROVED_FILTERS)
@@ -109,11 +110,14 @@ def selected_filter(path: Path, split_key: str, condition: str, metric: str) -> 
 
 def check_variant_args(args: argparse.Namespace) -> None:
     """Refuse inconsistent variant / filter / weights combinations."""
-    custom = args.weights_dir.resolve() != DEFAULT_WEIGHTS.resolve() or args.c_sqrt_file.resolve() != DEFAULT_C_SQRT_PATH.resolve()
-    if args.variant == "target_fb" and not custom:
+    own_weights = args.weights_dir.resolve() != DEFAULT_WEIGHTS.resolve()
+    own_c_sqrt = args.c_sqrt_file.resolve() != DEFAULT_C_SQRT_PATH.resolve()
+    if args.variant == "target_fb" and not (own_weights and own_c_sqrt):
         sys.exit("target_fb needs --weights-dir and --c-sqrt-file from scripts/train_feedback.py")
-    if args.variant != "target_fb" and custom:
-        sys.exit("--weights-dir / --c-sqrt-file only with --variant target_fb")
+    if args.variant == "supervised" and (not own_weights or own_c_sqrt):
+        sys.exit("supervised needs --weights-dir from scripts/train_supervised.py and the official sqrt(C)")
+    if args.variant not in ("target_fb", "supervised") and (own_weights or own_c_sqrt):
+        sys.exit("--weights-dir / --c-sqrt-file only with --variant target_fb or supervised")
     if args.filter_metric is not None:
         if args.variant != "main" or args.degradation not in FILTERED_KINDS:
             sys.exit(f"--filter-metric needs --variant main and --degradation in {FILTERED_KINDS}")

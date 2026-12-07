@@ -1,0 +1,65 @@
+{
+  "args": {
+    "train_run": "results\\train_decoder_iit_aff_20261129-154404",
+    "device": "cuda",
+    "epochs": 1,
+    "patience": 5,
+    "batch_size": 4,
+    "num_workers": 4,
+    "n_crops": 64,
+    "log_every": 4,
+    "tag": "smoke",
+    "weights_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\weights\\predify\\weights_pvgg16_imagenet",
+    "external_dir": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\external",
+    "out_root": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\results"
+  },
+  "dataset": "iit_aff",
+  "spec": {
+    "conditions": "controls",
+    "fbw_ts": [],
+    "priority": 6,
+    "optional": true,
+    "train_T": 4,
+    "head_seed": 0,
+    "details_approved": "2026-12-06",
+    "seed": 0,
+    "init": "imagenet_feedback",
+    "loss": "affordance (BCE + Dice 1:1) + category CE, 1:1, at t = train_T; umd_novel affordance only",
+    "optimizer": {
+      "name": "SGD",
+      "lr": 0.001,
+      "weight_decay": 0.0005
+    },
+    "c_sqrt": "official",
+    "max_epochs": 10,
+    "patience": 5,
+    "select": "clean val task loss at t = train_T, epoch 0 included",
+    "max_total_hours": 30
+  },
+  "train_T": 4,
+  "head_seed": 0,
+  "loss_cfg": {
+    "bce_weight": 1.0,
+    "dice_weight": 1.0,
+    "dice_smooth": 1.0
+  },
+  "has_category": true,
+  "init": "ImageNet feedback weights",
+  "c_sqrt": [
+    8.660253524780273,
+    66.94984436035156,
+    125.13435363769531,
+    168.78366088867188,
+    221.53256225585938
+  ],
+  "c_sqrt_file": "C:\\Users\\aebul\\OneDrive\\Desktop\\PredictiveCodingAffordance\\configs\\pcoder_c_sqrt.json",
+  "best_epoch": 1,
+  "best_val_total": 1.0515842363238335,
+  "stopped": "max_epochs 1 reached",
+  "n_train": 64,
+  "n_val": 64,
+  "git_commit": "ff0a82bd2bbd1c0d62f1e47c5a6bb49d3054f04b",
+  "torch": "2.14.1+cu130",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_device": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}
